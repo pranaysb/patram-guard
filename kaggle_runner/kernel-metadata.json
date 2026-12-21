@@ -1,0 +1,14 @@
+{
+  "id": "pranaysb/patram-guard-live-eval",
+  "title": "PatramGuard Live Eval (Patram 1.5)",
+  "code_file": "run_patram_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["pranaysb/patram-guard-code"],
+  "competition_sources": [],
+  "kernel_sources": []
+}
