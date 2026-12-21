@@ -1,0 +1,18 @@
+# Core pipeline & reproducible evaluation (runs on CPU / macOS / Linux)
+pillow>=10.0.0
+numpy>=1.24.0
+opencv-python-headless>=4.8.0
+matplotlib>=3.7.0
+pydantic>=2.0.0
+requests>=2.31.0
+
+# Optional: interactive demo UI
+# streamlit>=1.36.0
+
+# Optional: live Patram 1.5 inference (requires 20GB+ VRAM GPU)
+# torch>=2.2.0
+# transformers>=4.45.0
+# accelerate>=0.33.0
+# einops>=0.8.0
+# huggingface_hub>=0.24.0
+# vllm>=0.6.0
