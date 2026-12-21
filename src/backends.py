@@ -121,16 +121,28 @@ class HuggingFacePatramBackend(PatramBackend):
 
     def __init__(self, model_id: str = "bharatgenai/Patram1.5-7B", max_new_tokens: int = 1024):
         import torch
-        from transformers import AutoModelForVision2Seq, AutoProcessor
+        from transformers import AutoProcessor
+
+        try:
+            from transformers import AutoModelForImageTextToText as _AutoVLM
+        except ImportError:
+            from transformers import AutoModelForVision2Seq as _AutoVLM
 
         self.name = f"hf:{model_id}"
         self.model_id = model_id
         self.max_new_tokens = max_new_tokens
         self.torch = torch
+        # Tesla T4 (cc 7.5) uses float16 Tensor Cores; Ampere+ (cc >= 8.0) uses bfloat16 natively
+        if torch.cuda.is_available() and torch.cuda.get_device_capability(0)[0] >= 8:
+            dtype = torch.bfloat16
+        else:
+            dtype = torch.float16 if torch.cuda.is_available() else torch.float32
+        self.dtype = dtype
+        print(f"Loading {model_id} with dtype={dtype} ...", flush=True)
         self.processor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
-        self.model = AutoModelForVision2Seq.from_pretrained(
+        self.model = _AutoVLM.from_pretrained(
             model_id,
-            torch_dtype=torch.bfloat16,
+            torch_dtype=dtype,
             device_map="auto",
             trust_remote_code=True,
         )
