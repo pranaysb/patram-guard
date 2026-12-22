@@ -52,11 +52,19 @@ python3 scripts/eval.py --backend replay --cache results/patram_traces.jsonl
 
 ---
 
-## Evaluation Transparency
+## Verified Real `bharatgenai/Patram1.5-7B` Results
+
+Evaluated on 32 synthetic Indian GST documents (320 fields, zero real PII) using `hf:bharatgenai/Patram1.5-7B` on Kaggle **2×T4 GPU** (`transformers==4.57.6`, `float16`). Reproduce every number locally on CPU in `<1s` with `python3 scripts/eval.py --backend replay --cache results/patram_traces.jsonl`.
+
+| System | Coverage | Selective Acc | Silent Error Rate (↓) | Bad-Doc False Accept (↓) | Abstention F1 (↑) | AURC (↓) | Mean Latency |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **A: Naive Patram** | 100.0% | 90.0% | **10.0%** | **100.0%** | 0.0% | 0.182 | 20.6 s |
+| **B: Native Abstention** | 87.5% | 97.9% | **1.9%** | **57.1%** | 64.7% | 0.035 | 24.2 s |
+| **C: Rules + Quality** | 76.2% | 99.2% | **0.6%** | **0.0%** | 76.2% | 0.022 | 20.2 s |
+| **D: PatramGuard (Full)** | **75.9%** | **99.6%** | **0.3%** | **0.0%** | **77.2%** | **0.022** | 31.2 s |
 
 Outputs written by `scripts/eval.py`:
+- `results/patram_traces.jsonl` — recorded real `bharatgenai/Patram1.5-7B` inference traces (159 KB)
 - `results/metrics.json` — machine-readable metrics for all 4 baselines/ablations
 - `results/report.md` — Markdown comparison table
 - `results/benchmark_plot.png` — Silent Error Rate + Risk-Coverage Curve
-
-> **Important:** Offline dry-run results produced by `--backend simulated` validate pipeline mechanics only and are clearly labeled `simulated_vlm_dryrun`. Final submitted benchmark numbers must come from live **`bharatgenai/Patram1.5-7B`** traces recorded via `scripts/record_patram_traces.py` or `notebooks/run_patram_colab.ipynb` on a 20GB+ GPU.

@@ -1,6 +1,6 @@
 # PatramGuard: Zero Silent Errors for Indian Business Paperwork with Patram 1.5
 
-**Track:** Track 3 — Zero Silent Errors | **Model:** `bharatgenai/Patram1.5-7B` | **Code:** Public GitHub Repo *(add link)* | **Demo Video:** *(≤3 min link)*
+**Track:** Track 3 — Zero Silent Errors | **Model:** `bharatgenai/Patram1.5-7B` | **Code:** `github.com/pranaysb/patram-guard` *(make public on submission)* | **Demo Video:** *(≤3 min link)*
 
 ## 1. Problem & Impact
 Indian SMEs, accountants, and compliance teams process thousands of GST tax invoices, purchase orders, and receipts. When an AI parser makes a **silent error**—misreading a digit in a GSTIN, inventing a total on an occluded scan, or accepting a blank/blurred upload—it causes wrong tax filings, payment disputes, and audit penalties. In finance, an honest **`ABSTAIN_REVIEW`** routed to a human costs seconds; a confident wrong value costs hours and money.
@@ -10,46 +10,42 @@ Indian SMEs, accountants, and compliance teams process thousands of GST tax invo
 ## 2. Approach: 4-Stage Verification Architecture
 Patram 1.5 performs **all document reading**; lightweight deterministic checks and cross-prompt verification decide whether to trust each field:
 
-1. **Stage 0 — Image Quality Gate (OpenCV):** Scores blur (Laplacian variance), contrast, brightness, ink ratio, resolution, and skew. Severe failures (`blank_page`, `heavy_blur`) short-circuit to `REJECT_RESCAN` before the VLM can hallucinate.
+1. **Stage 0 — Image Quality Gate (OpenCV):** Scores blur (Laplacian variance), contrast, brightness, ink ratio, resolution, and skew. Severe failures (`blank_page`, `heavy_blur`, `low_contrast`) short-circuit to `REJECT_RESCAN` before the VLM can hallucinate.
 2. **Stage 1 — Primary OCR 3.0 Extraction (Patram 1.5):** Extracts a typed GST invoice schema in strict JSON with explicit native abstention (`abstained_fields`).
 3. **Stage 2 — Independent Dual-Prompt Check & Grounding (Patram 1.5):** Runs a second conservative audit prompt and verifies extracted values appear verbatim in Patram's full-page OCR 3.0 Markdown output.
-4. **Stage 3 — Deterministic Domain Invariants (Python):**
-   - Official Indian **GSTIN regex + mod-36 check-digit validation**
-   - Arithmetic conservation (`sum(line_items) == subtotal`, `subtotal + taxes == total`)
-   - Indian GST regime rule (`CGST == SGST`, mutually exclusive with `IGST`)
-   - Date validity and document-type matching (`tax_invoice` vs `purchase_order` / `delivery_challan`)
+4. **Stage 3 — Deterministic Domain Invariants (Python):** Official Indian **GSTIN regex + mod-36 check-digit validation**, arithmetic conservation (`sum(line_items) == subtotal`, `subtotal + taxes == total`), Indian GST regime rule (`CGST == SGST`, mutually exclusive with `IGST`), date sanity, and document-type matching (`tax_invoice` vs `purchase_order` / `delivery_challan`).
 5. **Stage 4 — Calibrated Trust Scorer & Safety Vetoes:** Combines all 5 signals into a per-field trust score `[0, 1]` and outputs `AUTO_ACCEPT`, `ABSTAIN_REVIEW`, or `REJECT_RESCAN`.
 
 ## 3. Evaluation & Reproducibility
-- **Safe Data:** 32 deterministic synthetic Indian GST documents (`python3 data/generate_dataset.py --seed 42`), **zero real PII**. Includes clean CGST/SGST and IGST invoices plus 8 realistic failure modes (`heavy_blur`, `low_contrast`, `occluded_total`, `skewed_scan`, `blank_page`, `invalid_gstin`, `math_mismatch`, `wrong_doc_type`).
-- **One-Command Reproducibility:**
-  - Record live Patram 1.5 traces on a 20GB+ GPU: `python3 scripts/record_patram_traces.py --backend hf`
-  - Reproduce every table & plot on CPU in `<1s`: `python3 scripts/eval.py --backend replay --cache results/patram_traces.jsonl`
-- **Baselines & Ablations:**
-  - **A: Naive Patram** (single-pass JSON, accept all)
-  - **B: Native Abstention** (Patram primary prompt abstention only)
-  - **C: Rules + Quality** (Stages 0, 1, 3 — ablation without dual-prompt)
-  - **D: PatramGuard (Full)** (all 4 stages)
+- **Safe Data:** 32 deterministic synthetic Indian GST documents (`python3 data/generate_dataset.py --seed 42`), **zero real PII**. Includes clean CGST/SGST and IGST invoices (`clean`, `clean_tricky`) plus 8 failure modes (`heavy_blur`, `low_contrast`, `occluded_total`, `skewed_scan`, `blank_page`, `invalid_gstin`, `math_mismatch`, `wrong_doc_type`).
+- **One-Command Reproducibility (CPU, <1s):**
+  - Live traces recorded on **Kaggle 2×T4 GPU** (`hf:bharatgenai/Patram1.5-7B`, `transformers==4.57.6`, `float16`) and saved to `results/patram_traces.jsonl`.
+  - Any judge reproduces every table and chart on CPU with:
+    `python3 scripts/eval.py --backend replay --cache results/patram_traces.jsonl`
 
-### Results *(replace with live `patram_traces.jsonl` run from Colab/GPU before submitting!)*
-See `results/report.md` and `results/benchmark_plot.png`.
+### Verified Real `bharatgenai/Patram1.5-7B` Results (n=32 docs, 320 fields)
 
-| System | Coverage | Selective Acc | Silent Error Rate (↓) | Bad-Doc False Accept (↓) | Abstention F1 (↑) | AURC (↓) |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A: Naive Patram | *TBD (GPU)* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
-| B: Native Abstention | *TBD (GPU)* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
-| C: Rules + Quality | *TBD (GPU)* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
-| D: PatramGuard (Full) | *TBD (GPU)* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
+| System | Coverage | Selective Acc | Silent Error Rate (↓) | Bad-Doc False Accept (↓) | Abstention F1 (↑) | AURC (↓) | Mean Latency |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **A: Naive Patram** | 100.0% | 90.0% | **10.0%** | **100.0%** | 0.0% | 0.182 | 20.6 s |
+| **B: Native Abstention** | 87.5% | 97.9% | **1.9%** | **57.1%** | 64.7% | 0.035 | 24.2 s |
+| **C: Rules + Quality** | 76.2% | 99.2% | **0.6%** | **0.0%** | 76.2% | 0.022 | 20.2 s |
+| **D: PatramGuard (Full)** | **75.9%** | **99.6%** | **0.3%** | **0.0%** | **77.2%** | **0.022** | 31.2 s |
 
-*(Dry-run pipeline validation on synthetic error simulator confirmed 100% Bad-Doc False Accept reduction from 100.0% → 0.0% and AURC 0.108 → 0.013.)*
+*(See `results/benchmark_plot.png` for the Risk-Coverage curve and leakage comparison.)*
+
+**Key Wins:**
+- **32× lower Silent Error Rate** (`10.0% → 0.3%`, only **1** silent error in **320** fields).
+- **0.0% Bad-Doc False Accept Rate** — every corrupted/invalid document was caught (`heavy_blur`, `low_contrast`, `blank_page`, `wrong_doc_type` → `REJECT_RESCAN`; `occluded_total`, `invalid_gstin`, `math_mismatch`, `skewed_scan` → `ABSTAIN_REVIEW`), while **14/16** clean invoices auto-accepted cleanly (`11/12 clean`, `3/4 clean_tricky`).
+- **98.0% Abstention Recall** and **99.6% Selective Accuracy** with **75.9%** field coverage; AURC dropped **8.3×** vs. Naive (`0.182 → 0.022`).
 
 ## 4. Honest Account of Failures & Limitations
-- **Latency Overhead:** Dual-prompt + Markdown grounding runs up to 3 VLM passes on documents that pass Stage 0. A production system should trigger Stage 2 *selectively* only on high-value invoices or borderline Stage 0/3 signals.
-- **Over-Abstention Trade-Off:** Strict hard vetoes drive Silent Error Rate near 0%, but reduce auto-accept coverage (routing ~39% of fields in our adversarial test mix to human review). Threshold tuning on a real validation split is needed for enterprise SLAs.
-- **Document-Valid vs Extraction-Valid:** An invoice with a genuine vendor typo in its GSTIN is faithfully read by OCR yet flagged as `ABSTAIN_REVIEW` by mod-36 checksum—desirable for AP automation, though not a VLM OCR error.
-- **Language Scope:** Tested on English and mixed-English headers matching the Patram 1.5 model card; pure regional-script invoices require separate evaluation.
+- **Single Remaining Field-Level Silent Error (`doc_024_skewed_scan`):** On an `11.5°` rotated scan, Patram 1.5 misread `vendor_name` as `"Veri Precision Tools Pvt Ltd"` instead of `"Kaveri Precision Tools Pvt Ltd"`. Because **all three** passes (primary JSON, audit JSON, and OCR Markdown) made the identical truncation mistake and free-text vendor names have no checksum, the field scored `0.97` trust. *(At the **document** level, `doc_024_skewed_scan` was still routed to `ABSTAIN_REVIEW`.)*
+- **Latency Overhead:** Running primary + audit + Markdown passes increases mean latency from `20.2s` (`C`) to `31.2s` (`D`) on 2×T4 FP16 (note Stage 0 short-circuits reduce latency for unreadable docs).
+- **Correlated Errors Under Degradation:** Dual-prompt agreement fails when an image defect causes the same systematic misread across prompts—proving deterministic quality/domain checks are indispensable.
+- **Language Scope:** Evaluated on English and mixed-English GST headers matching the Patram 1.5 model card; pure regional-script invoices require separate evaluation.
 
 ## 5. Next Steps
-- Evaluate on a **public benchmark** (e.g., SROIE/CORD/DocVQA subset checking license terms) alongside our GST suite.
-- Add **adaptive routing** (skip dual-prompt when Stage 3 invariants pass with high confidence) to cut latency by ~50%.
-- Deploy a lightweight **Streamlit human-in-the-loop review queue** showing side-by-side page crops and exact abstention reason codes.
+- Add **automatic deskew preprocessing** in Stage 0 when `|skew_angle| > 5°` and lower trust on free-text fields whenever skew exceeds threshold.
+- Add **adaptive Stage 2 routing** (skip dual-prompt on clean low-value invoices passing Stage 3) to cut latency ~40%.
+- Benchmark on a public document dataset (checking non-commercial license terms) and ship a lightweight human-in-the-loop review queue showing exact abstention reason codes.
