@@ -1,0 +1,52 @@
+{
+  "part_a_recovery": {
+    "clahe_low_contrast": {
+      "n": 2,
+      "recovered": 2
+    },
+    "deskew_vendor": {
+      "n": 2,
+      "recovered": 0
+    },
+    "roi_2_5x_gstin": {
+      "n": 4,
+      "recovered": 0
+    }
+  },
+  "part_b_by_layout": {
+    "corporate_boxed": {
+      "n": 12,
+      "raw_g": 12,
+      "rep_g": 12,
+      "roi_g": 12,
+      "raw_t": 11,
+      "rep_t": 11
+    },
+    "minimal_saas": {
+      "n": 12,
+      "raw_g": 10,
+      "rep_g": 11,
+      "roi_g": 10,
+      "raw_t": 11,
+      "rep_t": 11
+    },
+    "tally_dense": {
+      "n": 11,
+      "raw_g": 11,
+      "rep_g": 11,
+      "roi_g": 11,
+      "raw_t": 10,
+      "rep_t": 10
+    },
+    "thermal_receipt": {
+      "n": 11,
+      "raw_g": 6,
+      "rep_g": 6,
+      "roi_g": 7,
+      "raw_t": 10,
+      "rep_t": 10
+    }
+  },
+  "stage3_gstin_ocr_errors_caught": "7/7",
+  "stage3_tampered_gstins_caught": "4/4"
+}

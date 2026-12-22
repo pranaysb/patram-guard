@@ -11,7 +11,7 @@
   .banner h1 { margin: 0; font-size: 13.5pt; color: #1b365d; letter-spacing: -0.02em; }
   .banner .sub { font-size: 7.4pt; color: #475569; margin-top: 1px; }
   .meta { text-align: right; font-size: 7.0pt; color: #334155; white-space: nowrap; }
-  h2 { font-size: 9.2pt; color: #1b365d; margin: 6px 0 2.5px; border-bottom: 1px solid #cbd5e1; padding-bottom: 1.5px; }
+  h2 { font-size: 9.0pt; color: #1b365d; margin: 4.5px 0 2px; border-bottom: 1px solid #cbd5e1; padding-bottom: 1px; }
   p { margin: 2px 0 3.5px; }
   ul { margin: 2px 0 3.5px 13px; padding: 0; }
   li { margin-bottom: 1.2px; }
@@ -105,21 +105,33 @@
   <div class="meta"><code>scripts/audit_traces.py</code><br/><code>results/demo_dashboard.html</code></div>
 </div>
 
-<h2>5. Real <code>Patram1.5-7B</code> Failure Modes Discovered &amp; Fixed</h2>
+<h2>5. Real <code>Patram1.5-7B</code> Failure Modes &amp; 80-Doc Multi-Layout Results (<code>v3</code>)</h2>
 <div class="cols">
   <div class="box">
-    <strong>Finding 1 — Repeated-Character GSTIN Collapse</strong>
-    <p class="small">On <strong>4 separate invoices</strong> for the same synthetic vendor (<code>doc_005_clean</code>, <code>doc_013_clean_tricky</code>, <code>doc_021_occluded_total</code>, <code>doc_029_math_mismatch</code>), Patram 1.5 dropped one repeated <code>C</code> from <code>33AAFCC2345L1ZR</code>, emitting the 14-char <code>33AAFC2345L1ZR</code> across <em>both</em> primary and verify prompts.</p>
-    <p class="small"><strong>Impact:</strong> Naive Patram silently accepted every corrupt GSTIN. Stage 3 caught <strong>4/4 (100%)</strong> via <code>gstin_invalid_length(14)</code>.</p>
+    <strong>Finding 1 — Decoder Collapse &amp; 2.5&times; ROI Test</strong>
+    <p class="small">Across <strong>4 GST-32 invoices</strong>, Patram dropped one repeated <code>C</code> from <code>33AAFCC2345L1ZR &rarr; 33AAFC2345L1ZR</code>. Even at <strong>2.5&times; bicubic header ROI zoom</strong>, Patram still emitted the 14-char string (<strong>0/4</strong> recovered)—proving it is a <em>tokenizer/decoder</em> limit, not a vision-resolution limit. Stage 3 caught <strong>11/11 OCR GSTIN errors</strong> &amp; <strong>6/6 tampered GSTINs</strong> across all 80 docs (<strong>100%</strong>).</p>
   </div>
   <div class="box">
-    <strong>Finding 2 — Skew-Induced Left-Edge Truncation</strong>
-    <p class="small">On <code>11.5&deg;</code> rotated scans (<code>doc_023</code>, <code>doc_024</code>), Patram clipped leading letters of <code>vendor_name</code> (<code>Malabar &rarr; Bar / Kabar</code>, <code>Kaveri &rarr; Veri</code>). Dual-prompt caught <code>doc_023</code>, but all 3 passes agreed on <code>Veri</code> in <code>doc_024</code> (causing v1's lone silent error).</p>
-    <p class="small"><strong>Fix (v1 &rarr; v2):</strong> Skew-risk veto on unchecksummed free-text drove SER from <strong>0.3% &rarr; 0.0% (0/320)</strong>. Auto-deskew (<code>src/preprocess.py</code>) levels both scans from <code>11.50&deg; &rarr; 0.00&deg;</code> (quality <code>0.8 &rarr; 1.0</code>).</p>
+    <strong>Finding 2 — Closed-Loop CLAHE vs. Frame-Clipped Skew</strong>
+    <p class="small"><strong>CLAHE + shadow norm</strong> recovered <strong>2/2 (100%)</strong> previously unreadable faded scans (<code>contrast 8.5 &rarr; 51.4</code>, exact GSTIN + total!). Conversely, <strong>auto-deskew</strong> leveled <code>11.5&deg; &rarr; 0.00&deg;</code> and fixed skewed GSTINs (<code>3/4 &rarr; 4/4</code>), yet couldn't restore <code>Malabar/Kaveri</code> letters clipped off the canvas edge (<strong>0/2</strong>)—proving the <code>v2</code> skew veto is indispensable.</p>
   </div>
 </div>
 
-<p style="margin-top:6px;"><strong>Finding 3 — Prompt Schema Reliability:</strong> Under our naive baseline prompt, <strong>2/32</strong> responses failed strict JSON extraction (<code>93.8%</code> OK). Our explicit OCR 3.0 primary, audit, and Markdown prompts achieved <strong>32/32 (100.0%) parse success</strong> across all three passes.</p>
+<div class="grid2" style="margin-top:4px;">
+  <div><img src="../results_v3/v3_layouts_plot.png" alt="Hard-48 4-layout and recovery plot" style="max-height:112px;" /><div class="caption">Figure 3. Hard-48 GSTIN accuracy across 4 distinct layouts &amp; closed-loop repair rates (real Patram 1.5).</div></div>
+  <div>
+    <table style="font-size:6.6pt;">
+      <tr><th>Layout (n=46*)</th><th>Raw G</th><th>Rep G</th><th>ROI G</th></tr>
+      <tr><td><code>corporate_boxed</code> (12)</td><td>100%</td><td>100%</td><td>100%</td></tr>
+      <tr><td><code>minimal_saas</code> (12)</td><td>83.3%</td><td><strong>91.7%</strong></td><td>83.3%</td></tr>
+      <tr><td><code>tally_dense</code> (11)</td><td>100%</td><td>100%</td><td>100%</td></tr>
+      <tr class="hl"><td><code>thermal_receipt</code> (11)</td><td>54.5%</td><td>54.5%</td><td><strong>63.6%</strong></td></tr>
+    </table>
+    <p class="small" style="font-size:6.5pt;">*Excludes 2 <code>blank_page</code> docs. Narrow thermal receipts show the steepest GSTIN drop (54.5%).</p>
+  </div>
+</div>
+
+<p style="margin-top:3px;"><strong>Finding 3 — Prompt Reliability:</strong> Naive prompt failed JSON parse on <strong>2/32</strong> docs (<code>93.8%</code>); our OCR 3.0 primary, audit, and Markdown prompts hit <strong>32/32 (100.0%)</strong>.</p>
 
 <h2>6. Robustness Checks: Non-Overfitting &amp; Adaptive Latency Routing</h2>
 <div class="cols">
@@ -175,9 +187,10 @@
 <h2>10. One-Command Reproducibility Checklist</h2>
 <div class="box small">
   <code>python3 data/generate_dataset.py --seed 42</code> &nbsp;&bull;&nbsp; Regenerate 32 synthetic GST docs (zero PII)<br/>
-  <code>python3 scripts/eval.py --backend replay --cache results/patram_traces.jsonl</code> &nbsp;&bull;&nbsp; Reproduce full 5-system table + plots (&lt;1 s)<br/>
-  <code>python3 scripts/audit_traces.py</code> &nbsp;&bull;&nbsp; Reproduce parse-health, sensitivity sweep &amp; adaptive routing<br/>
-  <code>python3 -m unittest discover -s tests -v</code> &nbsp;&bull;&nbsp; Run 10 unit &amp; real-trace regression tests (all passing)<br/>
+  <code>python3 scripts/eval.py --backend replay --cache results/patram_traces.jsonl</code> &nbsp;&bull;&nbsp; GST-32 5-system table + plots (&lt;1 s)<br/>
+  <code>python3 scripts/eval_v3.py</code> &nbsp;&bull;&nbsp; Hard-48 4-layout generalization &amp; closed-loop repair results<br/>
+  <code>python3 scripts/audit_traces.py</code> &nbsp;&bull;&nbsp; Parse-health, sensitivity sweep &amp; adaptive routing<br/>
+  <code>python3 -m unittest discover -s tests -v</code> &nbsp;&bull;&nbsp; 14 unit, deskew, CLAHE &amp; real-trace regression tests (all passing)<br/>
   <code>python3 scripts/predict.py --image &lt;doc.png&gt; --backend hf --deskew</code> &nbsp;&bull;&nbsp; Evaluate any unseen judge document
 </div>
 

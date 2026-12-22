@@ -1,0 +1,310 @@
+[
+  {
+    "doc_id": "doc_005_clean",
+    "mode": "roi_crop",
+    "gt_gstin": "33AAFCC2345L1ZR",
+    "gt_vendor": "Coromandel Textiles Co.",
+    "roi_pred": {
+      "vendor_name": "Coromandel Textiles Co.",
+      "gstin": "33AAFC2345L1ZR",
+      "invoice_number": "INV-2026-1005",
+      "invoice_date": "2026-06-14",
+      "_latency_ms": 11503.51
+    }
+  },
+  {
+    "doc_id": "doc_013_clean_tricky",
+    "mode": "roi_crop",
+    "gt_gstin": "33AAFCC2345L1ZR",
+    "gt_vendor": "Coromandel Textiles Co.",
+    "roi_pred": {
+      "vendor_name": "Coromandel Textiles Co.",
+      "gstin": "33AAFC2345L1ZR",
+      "invoice_number": "INV-2026-1013",
+      "invoice_date": "2026-02-16",
+      "_latency_ms": 7894.84
+    }
+  },
+  {
+    "doc_id": "doc_021_occluded_total",
+    "mode": "roi_crop",
+    "gt_gstin": "33AAFCC2345L1ZR",
+    "gt_vendor": "Coromandel Textiles Co.",
+    "roi_pred": {
+      "vendor_name": "Coromandel Textiles Co.",
+      "gstin": "33AAFC2345L1ZR",
+      "invoice_number": "INV-2026-1021",
+      "invoice_date": "2026-03-13",
+      "_latency_ms": 7861.71
+    }
+  },
+  {
+    "doc_id": "doc_029_math_mismatch",
+    "mode": "roi_crop",
+    "gt_gstin": "33AAFCC2345L1ZR",
+    "gt_vendor": "Coromandel Textiles Co.",
+    "roi_pred": {
+      "vendor_name": "Coromandel Textiles Co.",
+      "gstin": "33AAFC2345L1ZR",
+      "invoice_number": "INV-2026-1029",
+      "invoice_date": "2026-02-09",
+      "_latency_ms": 8307.06
+    }
+  },
+  {
+    "doc_id": "doc_023_skewed_scan",
+    "mode": "deskew",
+    "repair": {
+      "source_path": "/kaggle/working/patram-guard-v3/data/images/doc_023_skewed_scan.png",
+      "repaired_path": "results_v3/repaired_images/doc_023_skewed_scan_repaired.png",
+      "actions_applied": [
+        "deskew(+11.50deg)"
+      ],
+      "skew_applied_deg": 11.5,
+      "quality_before": {
+        "quality_score": 0.8,
+        "blur_score": 1166.03,
+        "contrast_std": 53.65,
+        "skew_angle_deg": 11.5
+      },
+      "quality_after": {
+        "quality_score": 1.0,
+        "blur_score": 610.31,
+        "contrast_std": 45.98,
+        "skew_angle_deg": 0.0
+      }
+    },
+    "gt_vendor": "Malabar Spice Exports LLP",
+    "gt_gstin": "32AAEFM4321Q1Z8",
+    "gt_total": 1911.6,
+    "after_primary": {
+      "doc_type": "tax_invoice",
+      "vendor_name": "Jabar Spice Exports LLP",
+      "gstin": "32AAEFM4321Q1Z8",
+      "invoice_number": "INV-2026-1023",
+      "invoice_date": "2026-06-06",
+      "currency": "INR",
+      "subtotal": 1620.0,
+      "cgst": 145.8,
+      "sgst": 145.8,
+      "igst": 0.0,
+      "total_amount": 1911.6,
+      "line_items": [
+        {
+          "description": "Sterile Diagnostic Test Kit",
+          "qty": 1,
+          "unit_price": 640.0,
+          "amount": 640.0
+        },
+        {
+          "description": "Corrugated Export Carton (Pack 50)",
+          "qty": 1,
+          "unit_price": 980.0,
+          "amount": 980.0
+        }
+      ],
+      "abstained_fields": [],
+      "raw_markdown": "",
+      "raw_response": "{\n  \"doc_type\": \"tax_invoice\",\n  \"vendor_name\": \"Jabar Spice Exports LLP\",\n  \"gstin\": \"32AAEFM4321Q1Z8\",\n  \"invoice_number\": \"INV-2026-1023\",\n  \"invoice_date\": \"2026-06-06\",\n  \"currency\": \"INR\",\n  \"subtotal\": 1620.0,\n  \"cgst\": 145.8,\n  \"sgst\": 145.8,\n  \"igst\": 0.0,\n  \"total_amount\": 1911.6,\n  \"line_items\": [\n    {\n      \"description\": \"Sterile Diagnostic Test Kit\",\n      \"qty\": 1,\n      \"unit_price\": 640.0,\n      \"amount\": 640.0\n    },\n    {\n      \"description\": \"Corrugated Export Carton (Pack 50)\",\n      \"qty\": 1,\n      \"unit_price\": 980.0,\n      \"amount\": 980.0\n    }\n  ],\n  \"abstained_fields\": []\n}",
+      "latency_ms": 22006.4,
+      "backend": "hf:bharatgenai/Patram1.5-7B"
+    }
+  },
+  {
+    "doc_id": "doc_024_skewed_scan",
+    "mode": "deskew",
+    "repair": {
+      "source_path": "/kaggle/working/patram-guard-v3/data/images/doc_024_skewed_scan.png",
+      "repaired_path": "results_v3/repaired_images/doc_024_skewed_scan_repaired.png",
+      "actions_applied": [
+        "deskew(+11.50deg)"
+      ],
+      "skew_applied_deg": 11.5,
+      "quality_before": {
+        "quality_score": 0.8,
+        "blur_score": 1174.25,
+        "contrast_std": 53.61,
+        "skew_angle_deg": 11.49
+      },
+      "quality_after": {
+        "quality_score": 1.0,
+        "blur_score": 614.53,
+        "contrast_std": 45.95,
+        "skew_angle_deg": 0.0
+      }
+    },
+    "gt_vendor": "Kaveri Precision Tools Pvt Ltd",
+    "gt_gstin": "29AAECK1234F1ZS",
+    "gt_total": 8637.6,
+    "after_primary": {
+      "doc_type": "tax_invoice",
+      "vendor_name": "Veri Precision Tools Pvt Ltd",
+      "gstin": "29AAECK1234F1ZS",
+      "invoice_number": "INV-2026-1024",
+      "invoice_date": "2026-08-22",
+      "currency": "INR",
+      "subtotal": 7320.0,
+      "cgst": 0.0,
+      "sgst": 0.0,
+      "igst": 1317.6,
+      "total_amount": 8637.6,
+      "line_items": [
+        {
+          "description": "Solar Charge Controller 24V",
+          "qty": 1,
+          "unit_price": 4120.0,
+          "amount": 4120.0
+        },
+        {
+          "description": "Industrial IoT Sensor Node",
+          "qty": 1,
+          "unit_price": 3200.0,
+          "amount": 3200.0
+        }
+      ],
+      "abstained_fields": [],
+      "raw_markdown": "",
+      "raw_response": "{\n  \"doc_type\": \"tax_invoice\",\n  \"vendor_name\": \"Veri Precision Tools Pvt Ltd\",\n  \"gstin\": \"29AAECK1234F1ZS\",\n  \"invoice_number\": \"INV-2026-1024\",\n  \"invoice_date\": \"2026-08-22\",\n  \"currency\": \"INR\",\n  \"subtotal\": 7320.0,\n  \"cgst\": 0.0,\n  \"sgst\": 0.0,\n  \"igst\": 1317.6,\n  \"total_amount\": 8637.6,\n  \"line_items\": [\n    {\n      \"description\": \"Solar Charge Controller 24V\",\n      \"qty\": 1,\n      \"unit_price\": 4120.0,\n      \"amount\": 4120.0\n    },\n    {\n      \"description\": \"Industrial IoT Sensor Node\",\n      \"qty\": 1,\n      \"unit_price\": 3200.0,\n      \"amount\": 3200.0\n    }\n  ],\n  \"abstained_fields\": []\n}",
+      "latency_ms": 22171.23,
+      "backend": "hf:bharatgenai/Patram1.5-7B"
+    }
+  },
+  {
+    "doc_id": "doc_019_low_contrast",
+    "mode": "clahe",
+    "repair": {
+      "source_path": "/kaggle/working/patram-guard-v3/data/images/doc_019_low_contrast.png",
+      "repaired_path": "results_v3/repaired_images/doc_019_low_contrast_repaired.png",
+      "actions_applied": [
+        "clahe_shadow_norm",
+        "unsharp_mask"
+      ],
+      "skew_applied_deg": 0.0,
+      "quality_before": {
+        "quality_score": 0.1839,
+        "blur_score": 52.47,
+        "contrast_std": 8.46,
+        "skew_angle_deg": 0.0
+      },
+      "quality_after": {
+        "quality_score": 1.0,
+        "blur_score": 5199.47,
+        "contrast_std": 51.23,
+        "skew_angle_deg": 0.0
+      }
+    },
+    "gt_vendor": "Narmada Solar Components Ltd",
+    "gt_gstin": "24AAACN3456P1Z6",
+    "gt_total": 55365.6,
+    "after_primary": {
+      "doc_type": "tax_invoice",
+      "vendor_name": "Narmada Solar Components Ltd",
+      "gstin": "24AAACN3456P1Z6",
+      "invoice_number": "INV-2026-1019",
+      "invoice_date": "2026-12-08",
+      "currency": "INR",
+      "subtotal": 46920.0,
+      "cgst": 4222.8,
+      "sgst": 4222.8,
+      "igst": 0.0,
+      "total_amount": 55365.6,
+      "line_items": [
+        {
+          "description": "Sterile Diagnostic Test Kit",
+          "qty": 3,
+          "unit_price": 640.0,
+          "amount": 1920.0
+        },
+        {
+          "description": "Annual Support & Calibration",
+          "qty": 2,
+          "unit_price": 5500.0,
+          "amount": 11000.0
+        },
+        {
+          "description": "Managed Cloud Compute (Monthly)",
+          "qty": 4,
+          "unit_price": 8500.0,
+          "amount": 34000.0
+        }
+      ],
+      "abstained_fields": [],
+      "raw_markdown": "",
+      "raw_response": "```json\n{\n  \"doc_type\": \"tax_invoice\",\n  \"vendor_name\": \"Narmada Solar Components Ltd\",\n  \"gstin\": \"24AAACN3456P1Z6\",\n  \"invoice_number\": \"INV-2026-1019\",\n  \"invoice_date\": \"2026-12-08\",\n  \"currency\": \"INR\",\n  \"subtotal\": 46920.0,\n  \"cgst\": 4222.8,\n  \"sgst\": 4222.8,\n  \"igst\": 0.0,\n  \"total_amount\": 55365.6,\n  \"line_items\": [\n    {\n      \"description\": \"Sterile Diagnostic Test Kit\",\n      \"qty\": 3,\n      \"unit_price\": 640.0,\n      \"amount\": 1920.0\n    },\n    {\n      \"description\": \"Annual Support & Calibration\",\n      \"qty\": 2,\n      \"unit_price\": 5500.0,\n      \"amount\": 11000.0\n    },\n    {\n      \"description\": \"Managed Cloud Compute (Monthly)\",\n      \"qty\": 4,\n      \"unit_price\": 8500.0,\n      \"amount\": 34000.0\n    }\n  ],\n  \"abstained_fields\": []\n}\n```",
+      "latency_ms": 26290.84,
+      "backend": "hf:bharatgenai/Patram1.5-7B"
+    }
+  },
+  {
+    "doc_id": "doc_020_low_contrast",
+    "mode": "clahe",
+    "repair": {
+      "source_path": "/kaggle/working/patram-guard-v3/data/images/doc_020_low_contrast.png",
+      "repaired_path": "results_v3/repaired_images/doc_020_low_contrast_repaired.png",
+      "actions_applied": [
+        "clahe_shadow_norm",
+        "unsharp_mask"
+      ],
+      "skew_applied_deg": 0.0,
+      "quality_before": {
+        "quality_score": 0.1998,
+        "blur_score": 54.96,
+        "contrast_std": 8.48,
+        "skew_angle_deg": 0.0
+      },
+      "quality_after": {
+        "quality_score": 1.0,
+        "blur_score": 5469.41,
+        "contrast_std": 51.6,
+        "skew_angle_deg": 0.0
+      }
+    },
+    "gt_vendor": "Vindhya Medical Supplies Pvt Ltd",
+    "gt_gstin": "07AABCV7890R1ZB",
+    "gt_total": 27966.0,
+    "after_primary": {
+      "doc_type": "tax_invoice",
+      "vendor_name": "Vindhya Medical Supplies Pvt Ltd",
+      "gstin": "07AABCV7890R1ZB",
+      "invoice_number": "INV-2026-1020",
+      "invoice_date": "2026-06-20",
+      "currency": "INR",
+      "subtotal": 23700.0,
+      "cgst": 2133.0,
+      "sgst": 2133.0,
+      "igst": 0.0,
+      "total_amount": 27966.0,
+      "line_items": [
+        {
+          "description": "Solar Charge Controller 24V",
+          "qty": 1,
+          "unit_price": 4120.0,
+          "amount": 4120.0
+        },
+        {
+          "description": "Corrugated Export Carton (Pack 50)",
+          "qty": 3,
+          "unit_price": 980.0,
+          "amount": 2940.0
+        },
+        {
+          "description": "Industrial IoT Sensor Node",
+          "qty": 5,
+          "unit_price": 3200.0,
+          "amount": 16000.0
+        },
+        {
+          "description": "Sterile Diagnostic Test Kit",
+          "qty": 1,
+          "unit_price": 640.0,
+          "amount": 640.0
+        }
+      ],
+      "abstained_fields": [],
+      "raw_markdown": "",
+      "raw_response": "```json\n{\n  \"doc_type\": \"tax_invoice\",\n  \"vendor_name\": \"Vindhya Medical Supplies Pvt Ltd\",\n  \"gstin\": \"07AABCV7890R1ZB\",\n  \"invoice_number\": \"INV-2026-1020\",\n  \"invoice_date\": \"2026-06-20\",\n  \"currency\": \"INR\",\n  \"subtotal\": 23700.0,\n  \"cgst\": 2133.0,\n  \"sgst\": 2133.0,\n  \"igst\": 0.0,\n  \"total_amount\": 27966.0,\n  \"line_items\": [\n    {\n      \"description\": \"Solar Charge Controller 24V\",\n      \"qty\": 1,\n      \"unit_price\": 4120.0,\n      \"amount\": 4120.0\n    },\n    {\n      \"description\": \"Corrugated Export Carton (Pack 50)\",\n      \"qty\": 3,\n      \"unit_price\": 980.0,\n      \"amount\": 2940.0\n    },\n    {\n      \"description\": \"Industrial IoT Sensor Node\",\n      \"qty\": 5,\n      \"unit_price\": 3200.0,\n      \"amount\": 16000.0\n    },\n    {\n      \"description\": \"Sterile Diagnostic Test Kit\",\n      \"qty\": 1,\n      \"unit_price\": 640.0,\n      \"amount\": 640.0\n    }\n  ],\n  \"abstained_fields\": []\n}\n```",
+      "latency_ms": 30239.17,
+      "backend": "hf:bharatgenai/Patram1.5-7B"
+    }
+  }
+]
