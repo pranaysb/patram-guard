@@ -83,7 +83,7 @@
 <table>
   <tr><th>System / Ablation</th><th>Cov</th><th>SelAcc</th><th>Silent Err (&darr;)</th><th>BadFAR (&darr;)</th><th>Clean Accpt</th><th>AbsF1 (&uarr;)</th><th>AURC (&darr;)</th><th>ECE (&darr;)</th><th>Brier (&darr;)</th><th>Latency</th></tr>
   <tr><td>A: Naive Patram (single-pass)</td><td>100.0%</td><td>90.0%</td><td>10.0% (32)</td><td>100.0%</td><td>100.0%</td><td>0.0%</td><td>0.182</td><td>0.100</td><td>0.100</td><td>20.6 s</td></tr>
-  <tr><td>B: Native Abstention only</td><td>87.5%</td><td>97.9%</td><td>1.9% (6)</td><td>57.1%</td><td>87.5%</td><td>64.7%</td><td>0.035</td><td>0.113</td><td>0.070</td><td>24.2 s</td></tr>
+  <tr><td>B: Native Abstention only</td><td>87.5%</td><td>97.9%</td><td>1.9% (6)</td><td>57.1%</td><td>100.0%</td><td>64.7%</td><td>0.035</td><td>0.113</td><td>0.070</td><td>24.2 s</td></tr>
   <tr><td>C: Rules + Quality (no dual-prompt)</td><td>76.2%</td><td>99.2%</td><td>0.6% (2)</td><td>0.0%</td><td>87.5%</td><td>76.2%</td><td>0.022</td><td>0.069</td><td>0.073</td><td>20.2 s</td></tr>
   <tr><td>D: PatramGuard v1 (full, no skew veto)</td><td>75.9%</td><td>99.6%</td><td>0.3% (1)</td><td>0.0%</td><td>87.5%</td><td>77.2%</td><td>0.022</td><td>0.063</td><td>0.070</td><td>31.2 s</td></tr>
   <tr class="hl"><td>E: PatramGuard v2 (+ skew-risk veto)</td><td>75.0%</td><td>100.0%</td><td>0.0% (0)</td><td>0.0%</td><td>87.5%</td><td>76.9%</td><td>0.022</td><td>0.067</td><td>0.070</td><td>31.2 s</td></tr>
