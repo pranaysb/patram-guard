@@ -1,0 +1,8 @@
+{
+  "dataset": "jsdnrs/ICDAR2019-SROIE",
+  "license": "CC-BY-4.0",
+  "split": "test",
+  "n": 25,
+  "raw_total_acc": 0.96,
+  "repaired_total_acc": 0.96
+}
