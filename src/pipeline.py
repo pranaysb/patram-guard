@@ -54,6 +54,8 @@ class PatramGuard:
         enable_grounding: bool = True,
         enable_rules: bool = True,
         enable_quality_gate: bool = True,
+        enable_skew_veto: bool = True,
+        skew_veto_deg: float = 8.0,
         math_tolerance: float = 1.0,
     ):
         self.backend = backend
@@ -63,6 +65,8 @@ class PatramGuard:
         self.enable_grounding = enable_grounding
         self.enable_rules = enable_rules
         self.enable_quality_gate = enable_quality_gate
+        self.enable_skew_veto = enable_skew_veto
+        self.skew_veto_deg = skew_veto_deg
         self.math_tolerance = math_tolerance
 
     def run(self, image_path: str | Path, doc_id: str = "") -> GuardReport:
@@ -192,6 +196,18 @@ class PatramGuard:
                 ground_sig = 1.0
             signals["grounding"] = round(ground_sig, 4)
 
+            # Signal 5b: Geometric skew risk on unchecksummed free-text fields
+            # Empirically motivated by real Patram 1.5 rotated-scan prefix truncation
+            # ('Kaveri' -> 'Veri', 'Malabar' -> 'Bar') appearing across all prompt passes.
+            skew_veto_hit = False
+            if (
+                self.enable_skew_veto
+                and fname in {"vendor_name", "invoice_number"}
+                and abs(quality.skew_angle_deg) > self.skew_veto_deg
+            ):
+                skew_veto_hit = True
+                reasons.append(f"skew_risk_requires_deskew(angle={quality.skew_angle_deg:.1f}deg)")
+
             # Weighted calibrated trust score
             trust = (
                 0.15 * q_sig
@@ -201,9 +217,10 @@ class PatramGuard:
                 + 0.10 * ground_sig
             )
 
-            # Hard safety veto: never AUTO_ACCEPT if abstained, rule failed, or disagreed
+            # Hard safety veto: never AUTO_ACCEPT if abstained, rule failed, disagreed, or skew-risky
             hard_veto = (
                 abstained
+                or skew_veto_hit
                 or (self.enable_rules and not rule_sig)
                 or (self.enable_dual_prompt and agree_sig < 1.0)
                 or (self.enable_grounding and ground_sig < 0.5)

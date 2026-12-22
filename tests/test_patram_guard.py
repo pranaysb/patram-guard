@@ -1,9 +1,10 @@
-"""Unit tests for PatramGuard deterministic checks & end-to-end pipeline."""
+"""Unit tests for PatramGuard deterministic checks, deskew, and real-trace regressions."""
 
 from __future__ import annotations
 
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -11,10 +12,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.backends import SimulatedPatramBackend  # noqa: E402
+from src.backends import ReplayBackend, SimulatedPatramBackend  # noqa: E402
 from src.pipeline import PatramGuard  # noqa: E402
+from src.preprocess import deskew_image  # noqa: E402
 from src.quality_gate import analyze_image_quality  # noqa: E402
-from src.schemas import Decision, ExtractionResult  # noqa: E402
+from src.schemas import CRITICAL_FIELDS, Decision, ExtractionResult  # noqa: E402
 from src.validators import compute_gstin_checksum, validate_extraction, validate_gstin  # noqa: E402
 
 
@@ -47,7 +49,7 @@ class TestDomainRules(unittest.TestCase):
             subtotal=1000.0,
             cgst=90.0,
             sgst=90.0,
-            igst=180.0,  # Invalid: both CGST/SGST and IGST present
+            igst=180.0,
             total_amount=1360.0,
         )
         f_issues, doc_issues = validate_extraction(ext)
@@ -67,10 +69,24 @@ class TestDomainRules(unittest.TestCase):
             cgst=90.0,
             sgst=90.0,
             igst=0.0,
-            total_amount=1500.0,  # Wrong total
+            total_amount=1500.0,
         )
         f_issues, _ = validate_extraction(ext)
         self.assertIn("total_amount", f_issues)
+
+
+class TestDeskewPreprocessing(unittest.TestCase):
+    def test_deskew_levels_rotated_scan(self) -> None:
+        skewed = ROOT / "data" / "images" / "doc_024_skewed_scan.png"
+        before = analyze_image_quality(skewed)
+        self.assertGreater(abs(before.skew_angle_deg), 8.0)
+        with tempfile.TemporaryDirectory() as tmp:
+            dst = Path(tmp) / "deskewed.png"
+            _, applied = deskew_image(skewed, dst)
+            after = analyze_image_quality(dst)
+            self.assertGreater(abs(applied), 8.0)
+            self.assertLess(abs(after.skew_angle_deg), 1.0)
+            self.assertEqual(after.quality_score, 1.0)
 
 
 class TestEndToEndPipeline(unittest.TestCase):
@@ -110,6 +126,41 @@ class TestEndToEndPipeline(unittest.TestCase):
         wrong = next(r for r in self.records if r["scenario"] == "wrong_doc_type")
         report = self.guard.run(ROOT / wrong["image_path"], doc_id=wrong["doc_id"])
         self.assertEqual(report.doc_decision, Decision.REJECT_RESCAN)
+
+
+class TestRealPatramTracesRegression(unittest.TestCase):
+    def test_zero_silent_errors_on_real_patram_traces(self) -> None:
+        traces = ROOT / "results" / "patram_traces.jsonl"
+        if not traces.exists():
+            self.skipTest("patram_traces.jsonl not present")
+        labels = [
+            json.loads(line)
+            for line in (ROOT / "data" / "labels.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        backend = ReplayBackend(traces)
+        guard = PatramGuard(backend, enable_skew_veto=True, skew_veto_deg=8.0)
+
+        # Specific real Patram 1.5 regression 1: 14-char collapsed GSTIN caught
+        r5 = guard.run(ROOT / "data" / "images" / "doc_005_clean.png", doc_id="doc_005_clean")
+        self.assertEqual(r5.field_verdicts["gstin"].decision, Decision.ABSTAIN_REVIEW)
+        self.assertIn("gstin_invalid_length(14)", r5.field_verdicts["gstin"].reasons)
+
+        # Specific real Patram 1.5 regression 2: skewed 'Kaveri' -> 'Veri' caught by skew veto
+        r24 = guard.run(ROOT / "data" / "images" / "doc_024_skewed_scan.png", doc_id="doc_024_skewed_scan")
+        self.assertEqual(r24.field_verdicts["vendor_name"].decision, Decision.ABSTAIN_REVIEW)
+
+        # Global regression: 0 field-level silent errors across all 320 fields
+        from scripts.eval import field_matches
+
+        silent = 0
+        for rec in labels:
+            rep = guard.run(ROOT / rec["image_path"], doc_id=rec["doc_id"])
+            for f in CRITICAL_FIELDS:
+                v = rep.field_verdicts[f]
+                if v.decision == Decision.AUTO_ACCEPT and not field_matches(f, v.value, rec["ground_truth"].get(f)):
+                    silent += 1
+        self.assertEqual(silent, 0)
 
 
 if __name__ == "__main__":

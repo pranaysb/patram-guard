@@ -1,5 +1,10 @@
 {
   "backend": "replay:patram_traces.jsonl",
+  "bootstrap_ser_reduction_E_vs_A": {
+    "mean_reduction_pp": 10.01,
+    "ci95_low_pp": 6.88,
+    "ci95_high_pp": 13.44
+  },
   "results": [
     {
       "system": "A: Naive Patram",
@@ -8,12 +13,16 @@
       "raw_field_acc": 0.9,
       "coverage": 1.0,
       "selective_accuracy": 0.9,
+      "silent_errors_count": 32,
       "silent_error_rate": 0.1,
       "false_accept_bad_docs": 1.0,
+      "clean_doc_accept_rate": 1.0,
       "abstention_precision": 0.0,
       "abstention_recall": 0.0,
       "abstention_f1": 0.0,
       "aurc": 0.182,
+      "ece": 0.1,
+      "brier": 0.1,
       "mean_latency_ms": 20556.4
     },
     {
@@ -23,12 +32,16 @@
       "raw_field_acc": 0.9125,
       "coverage": 0.875,
       "selective_accuracy": 0.9786,
+      "silent_errors_count": 6,
       "silent_error_rate": 0.0187,
       "false_accept_bad_docs": 0.5714,
+      "clean_doc_accept_rate": 1.0,
       "abstention_precision": 0.55,
       "abstention_recall": 0.7857,
       "abstention_f1": 0.6471,
       "aurc": 0.0345,
+      "ece": 0.1125,
+      "brier": 0.07,
       "mean_latency_ms": 24159.2
     },
     {
@@ -38,28 +51,55 @@
       "raw_field_acc": 0.8438,
       "coverage": 0.7625,
       "selective_accuracy": 0.9918,
+      "silent_errors_count": 2,
       "silent_error_rate": 0.0063,
       "false_accept_bad_docs": 0.0,
+      "clean_doc_accept_rate": 0.875,
       "abstention_precision": 0.6316,
       "abstention_recall": 0.96,
       "abstention_f1": 0.7619,
       "aurc": 0.0225,
-      "mean_latency_ms": 20240.5
+      "ece": 0.0688,
+      "brier": 0.0732,
+      "mean_latency_ms": 20238.8
     },
     {
-      "system": "D: PatramGuard (Full)",
+      "system": "D: PatramGuard v1",
       "docs": 32,
       "fields": 320,
       "raw_field_acc": 0.8438,
       "coverage": 0.7594,
       "selective_accuracy": 0.9959,
+      "silent_errors_count": 1,
       "silent_error_rate": 0.0031,
       "false_accept_bad_docs": 0.0,
+      "clean_doc_accept_rate": 0.875,
       "abstention_precision": 0.6364,
       "abstention_recall": 0.98,
       "abstention_f1": 0.7717,
       "aurc": 0.0225,
-      "mean_latency_ms": 31163.0
+      "ece": 0.0628,
+      "brier": 0.0705,
+      "mean_latency_ms": 31167.7
+    },
+    {
+      "system": "E: PatramGuard v2",
+      "docs": 32,
+      "fields": 320,
+      "raw_field_acc": 0.8438,
+      "coverage": 0.75,
+      "selective_accuracy": 1.0,
+      "silent_errors_count": 0,
+      "silent_error_rate": 0.0,
+      "false_accept_bad_docs": 0.0,
+      "clean_doc_accept_rate": 0.875,
+      "abstention_precision": 0.625,
+      "abstention_recall": 1.0,
+      "abstention_f1": 0.7692,
+      "aurc": 0.0222,
+      "ece": 0.0667,
+      "brier": 0.0697,
+      "mean_latency_ms": 31163.4
     }
   ]
 }
