@@ -1,0 +1,19 @@
+{
+  "trace_integrity": {
+    "records": 32,
+    "traces": 32,
+    "unique_doc_ids": 32,
+    "parse_ok_naive": 30,
+    "parse_ok_primary": 32,
+    "parse_ok_verify": 32,
+    "parse_ok_markdown": 32
+  },
+  "adaptive_routing": {
+    "skipped_docs": 12,
+    "full_mean_latency_ms": 31164.6,
+    "adaptive_mean_latency_ms": 26095.4,
+    "latency_saved_pct": 16.3,
+    "coverage": 0.75,
+    "silent_errors": 0
+  }
+}

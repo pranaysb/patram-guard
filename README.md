@@ -37,6 +37,12 @@ python3 scripts/record_patram_traces.py --backend hf --out results/patram_traces
 
 # 5. Replay recorded real Patram 1.5 traces on ANY CPU in <1 second
 python3 scripts/eval.py --backend replay --cache results/patram_traces.jsonl
+
+# 6. Reproduce parse-health, sensitivity sweep & adaptive routing audit
+python3 scripts/audit_traces.py
+
+# 7. Test PatramGuard on ANY unseen document image (for judges!)
+python3 scripts/predict.py --image path/to/your_doc.png --backend hf --deskew
 ```
 
 ---
@@ -72,4 +78,5 @@ Evaluated on 32 synthetic Indian GST documents (**320 fields, zero real PII**) u
   - `results/report.md` — Markdown comparison table
   - `results/benchmark_plot.png` — Silent Error Rate + Risk-Coverage Curve
   - `results/calibration_plot.png` — 10-bin Reliability Diagram
+  - `docs/PatramGuard_Writeup.pdf` — polished **exact 2-page** submission PDF
   - `docs/writeup_2page_draft.md` & `docs/demo_video_script_3min.md`
