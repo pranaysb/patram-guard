@@ -364,26 +364,28 @@ def build_scenes() -> list[tuple[Path, float]]:
 
 
 def render_animated_mp4(slides: list[tuple[Path, float]]) -> None:
-    """Create smooth Ken Burns clips + xfade dissolves + progress bar + real voiceover."""
+    """Create pixel-locked, razor-sharp clips + smooth xfade dissolves + progress bar + real voiceover.
+
+    Note: Intentionally avoids `zoompan` because integer crop rounding causes visible
+    sub-pixel shaking/vibration on crisp UI screenshots and typography.
+    """
     fps = 30
     clips: list[Path] = []
     for idx, (png, dur) in enumerate(slides):
         clip = WORK / f"clip_{idx:02d}.mp4"
-        frames = int(round(dur * fps))
-        # Subtle, classy Ken Burns push (1.00 -> 1.032) — zero funky bounce!
-        zp = f"zoompan=z='min(1.0+0.00018*on,1.032)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1920x1080:fps={fps}"
         subprocess.run(
             [
-                "ffmpeg", "-y", "-loop", "1", "-i", str(png),
-                "-vf", zp,
+                "ffmpeg", "-y", "-loop", "1", "-framerate", str(fps), "-i", str(png),
                 "-t", f"{dur:.3f}",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                "-vf", "scale=1920:1080:flags=lanczos,format=yuv420p",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+                "-r", str(fps),
                 str(clip),
             ],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         clips.append(clip)
-        print(f"Encoded motion clip {clip.name} ({dur:.1f}s)", flush=True)
+        print(f"Encoded steady clip {clip.name} ({dur:.1f}s)", flush=True)
 
     # Chain smooth xfade cross-dissolves across all clips
     inputs = []
