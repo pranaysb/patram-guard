@@ -4,195 +4,455 @@
 <meta charset="utf-8" />
 <title>PatramGuard — Zero Silent Errors for Indian Document AI</title>
 <style>
-  @page { size: A4; margin: 7.5mm 9mm 7.5mm 9mm; }
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #111827; font-size: 7.8pt; line-height: 1.28; margin: 0; }
-  .banner { border-bottom: 2px solid #1b365d; padding-bottom: 4px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
-  .banner h1 { margin: 0; font-size: 13.5pt; color: #1b365d; letter-spacing: -0.02em; }
-  .banner .sub { font-size: 7.4pt; color: #475569; margin-top: 1px; }
-  .meta { text-align: right; font-size: 7.0pt; color: #334155; white-space: nowrap; }
-  h2 { font-size: 9.0pt; color: #1b365d; margin: 4.5px 0 2px; border-bottom: 1px solid #cbd5e1; padding-bottom: 1px; }
-  p { margin: 2px 0 3.5px; }
-  ul { margin: 2px 0 3.5px 13px; padding: 0; }
-  li { margin-bottom: 1.2px; }
-  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px 0 6px; }
-  .kpi { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 5px; padding: 4px 6px; text-align: center; }
-  .kpi .v { font-size: 11.5pt; font-weight: 800; color: #0f766e; }
-  .kpi .l { font-size: 6.4pt; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; }
-  .kpi .d { font-size: 6.5pt; color: #64748b; }
-  table { width: 100%; border-collapse: collapse; margin: 3px 0 4px; font-size: 7.0pt; }
-  th, td { border: 1px solid #cbd5e1; padding: 2.3px 4px; text-align: right; }
+  @page { size: A4; margin: 8.5mm 11mm 8.5mm 11mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    font-size: 7.6pt;
+    line-height: 1.35;
+  }
+
+  /* Header */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 10px;
+    margin-bottom: 13px;
+    border-bottom: 2px solid #0f172a;
+  }
+  .eyebrow {
+    font-size: 6.8pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #059669;
+    margin-bottom: 3px;
+  }
+  .hero h1 {
+    font-size: 19pt;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: #0f172a;
+  }
+  .hero .tagline {
+    font-size: 8.5pt;
+    color: #475569;
+    margin-top: 3px;
+  }
+  .hero-meta {
+    text-align: right;
+    font-size: 7.4pt;
+    color: #475569;
+    line-height: 1.55;
+    white-space: nowrap;
+  }
+  .hero-meta strong { color: #0f172a; }
+
+  .running {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.2pt;
+    color: #64748b;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .running strong { color: #0f172a; letter-spacing: -0.01em; }
+
+  /* KPI Strip */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .kpi {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #059669;
+    border-radius: 6px;
+    padding: 7px 9px;
+  }
+  .kpi.navy { border-top-color: #1e3a8a; }
+  .kpi .num { font-size: 15pt; font-weight: 800; letter-spacing: -0.02em; color: #0f172a; line-height: 1.1; }
+  .kpi .num.em { color: #059669; }
+  .kpi .lbl { font-size: 6.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; margin-top: 3px; }
+  .kpi .sub { font-size: 6.8pt; color: #64748b; margin-top: 1px; }
+
+  /* Typography */
+  h2 {
+    font-size: 9.4pt;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #0f172a;
+    margin: 9px 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  h2 .sec-num {
+    display: inline-block;
+    font-size: 7pt;
+    font-weight: 800;
+    color: #059669;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  p { color: #334155; margin-bottom: 6px; }
+  strong { color: #0f172a; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 7.3pt;
+    background: #f1f5f9;
+    color: #1e3a8a;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  /* Two-column utilities */
+  .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+  .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cols-plot { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; align-items: center; }
+
+  /* Pipeline Flow */
+  .pipe {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin: 8px 0 11px;
+  }
+  .stage {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 7px 7px 8px;
+    background: #ffffff;
+  }
+  .stage.patram { background: #f0fdf4; border-color: #bbf7d0; }
+  .stage .st-k { font-size: 6pt; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b; }
+  .stage.patram .st-k { color: #059669; }
+  .stage .st-t { font-size: 7.6pt; font-weight: 700; color: #0f172a; margin: 2px 0 3px; }
+  .stage .st-d { font-size: 6.5pt; color: #475569; line-height: 1.32; }
+
+  /* Clean Editorial Tables (no heavy vertical gridlines!) */
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 7.5pt; }
+  th {
+    text-align: right;
+    font-size: 6.6pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #475569;
+    padding: 5.5px 6px;
+    border-bottom: 1.5px solid #0f172a;
+    background: #f8fafc;
+  }
   th:first-child, td:first-child { text-align: left; }
-  th { background: #1b365d; color: #fff; font-weight: 600; font-size: 6.7pt; }
-  tr:nth-child(even) td { background: #f8fafc; }
-  tr.hl td { background: #ecfdf5 !important; font-weight: 700; color: #064e3b; }
-  .grid2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 7px; align-items: center; margin: 4px 0; }
-  .grid2 img { width: 100%; max-height: 195px; object-fit: contain; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .box { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 4px; padding: 4.5px 7px; margin-top: 2px; }
-  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 6.9pt; background: #eef2f7; padding: 0.5px 2.5px; border-radius: 2px; }
+  td {
+    text-align: right;
+    padding: 5px 6px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+  }
+  tr.win td {
+    background: #ecfdf5;
+    font-weight: 700;
+    color: #064e3b;
+    border-bottom: 1.5px solid #059669;
+  }
+  .bad { color: #dc2626; font-weight: 600; }
+  .good { color: #059669; font-weight: 600; }
+
+  /* Callout / Cards */
+  .callout {
+    background: #f8fafc;
+    border-left: 3px solid #1e3a8a;
+    padding: 7px 10px;
+    border-radius: 0 5px 5px 0;
+    font-size: 7.6pt;
+    color: #334155;
+    margin: 7px 0;
+  }
+  .callout.em { background: #f0fdf4; border-left-color: #059669; }
+  .fcard {
+    border: 1px solid #e2e8f0;
+    border-top: 2.5px solid #0f172a;
+    border-radius: 6px;
+    padding: 8px 9px;
+    background: #ffffff;
+  }
+  .fcard.em { border-top-color: #059669; }
+  .fcard.am { border-top-color: #d97706; }
+  .fcard.rd { border-top-color: #dc2626; }
+  .fcard .ft { font-size: 7.8pt; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+  .fcard p { font-size: 7.1pt; line-height: 1.38; margin: 0; color: #475569; }
+
+  /* Figures */
+  figure { margin: 4px 0 0; }
+  figure img {
+    width: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #fff;
+    padding: 4px;
+    display: block;
+  }
+  figcaption { font-size: 6.7pt; color: #64748b; margin-top: 4px; text-align: center; }
+
+  ul.clean { margin: 3px 0 0 13px; padding: 0; }
+  ul.clean li { font-size: 7.5pt; color: #334155; margin-bottom: 3px; line-height: 1.38; }
+
+  .repro {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 6.9pt;
+    line-height: 1.7;
+    color: #0f172a;
+    margin-top: 6px;
+  }
+  .repro .c { color: #64748b; }
+
   .page-break { page-break-before: always; }
-  .caption { font-size: 6.6pt; color: #475569; text-align: center; margin-top: 1px; }
-  .warn { border-left: 3px solid #d97706; background: #fffbeb; padding: 4px 7px; font-size: 7.3pt; margin: 3px 0; }
-  .small { font-size: 7.0pt; color: #334155; }
 </style>
 </head>
 <body>
 
-<div class="banner">
+<!-- ===================== PAGE 1 ===================== -->
+<div class="hero">
   <div>
-    <h1>PatramGuard: Zero Silent Errors for Indian Document AI</h1>
-    <div class="sub">Selective Abstention, Multi-Pass Verification &amp; Deterministic GST Invariants around <strong>BharatGen Patram 1.5-7B</strong></div>
+    <div class="eyebrow">Patram Innovision Hackathon &middot; Track 3: Zero Silent Errors</div>
+    <h1>PatramGuard</h1>
+    <div class="tagline">Verification, Closed-Loop Auto-Repair &amp; Selective Abstention for <strong>BharatGen Patram 1.5-7B</strong></div>
   </div>
-  <div class="meta">
-    <strong>Track 3:</strong> Zero Silent Errors<br/>
+  <div class="hero-meta">
     <strong>Repo:</strong> github.com/pranaysb/patram-guard<br/>
-    <strong>Video:</strong> [Add &le;3 min link]
+    <strong>Model:</strong> bharatgenai/Patram1.5-7B<br/>
+    <strong>Scale:</strong> 105 real-model evaluated docs
   </div>
 </div>
 
-<div class="kpi-row">
-  <div class="kpi"><div class="l">Silent Error Rate</div><div class="v">0.0%</div><div class="d">&darr; from 10.0% (0 / 320 fields)</div></div>
-  <div class="kpi"><div class="l">Selective Accuracy</div><div class="v">100.0%</div><div class="d">on 75.0% auto-accepted fields</div></div>
-  <div class="kpi"><div class="l">Bad-Doc False Accept</div><div class="v">0.0%</div><div class="d">&darr; from 100.0% naive / 57.1% B</div></div>
-  <div class="kpi"><div class="l">SER Reduction 95% CI</div><div class="v">10.01 pp</div><div class="d">[6.88, 13.44] pp bootstrap</div></div>
+<div class="kpis">
+  <div class="kpi">
+    <div class="num em">0.0%</div>
+    <div class="lbl">Silent Error Rate</div>
+    <div class="sub">Down from 10.0% (0 / 320 fields)</div>
+  </div>
+  <div class="kpi">
+    <div class="num em">100%</div>
+    <div class="lbl">Selective Accuracy</div>
+    <div class="sub">At 75.0% auto-accept coverage</div>
+  </div>
+  <div class="kpi navy">
+    <div class="num">17 / 17</div>
+    <div class="lbl">GSTIN Errors Caught</div>
+    <div class="sub">11 OCR + 6 tampered (80 GST docs)</div>
+  </div>
+  <div class="kpi navy">
+    <div class="num">24 / 25</div>
+    <div class="lbl">Real SROIE Receipts</div>
+    <div class="sub">96% exact &middot; 0 silent wrong totals</div>
+  </div>
 </div>
 
-<h2>1. Problem &amp; Real-World Impact</h2>
-<p>Indian SMEs, accountants, and compliance teams process thousands of GST tax invoices, purchase orders, and receipts every month. For finance workflows, <strong>a confident wrong number (silent error) is far worse than admitting uncertainty</strong>: a single dropped digit in a 15-character GSTIN or a fabricated invoice total triggers wrong GSTR filings, payment disputes, and audit penalties. Conversely, routing an uncertain field to <code>ABSTAIN_REVIEW</code> costs seconds of human review. <strong>Goal:</strong> make <code>bharatgenai/Patram1.5-7B</code> safe for unattended auto-processing on clean documents while refusing to pass unreadable, corrupted, or inconsistent extractions silently.</p>
+<h2><span class="sec-num">01</span> Problem &amp; Architecture</h2>
+<p>In Indian GST compliance, <strong>a silent error is far costlier than admitting uncertainty.</strong> Routing an unclear invoice to human review takes seconds; silently accepting a dropped digit in a 15-character GSTIN or a fabricated invoice total triggers wrong tax filings, disputes, and penalties. <strong>PatramGuard</strong> keeps <strong>Patram 1.5-7B as 100% of the document-reading layer</strong> (zero external OCR) and wraps it in five clearly separated stages:</p>
 
-<h2>2. Architecture: What Patram 1.5 Does vs. Deterministic Code</h2>
-<p><strong>Patram 1.5 performs 100% of document reading</strong> (no external OCR). Lightweight deterministic gates and cross-prompt checks decide whether each field can be trusted without a human checking it:</p>
-<table>
-  <tr><th>Stage</th><th>Module</th><th>Owner</th><th>Role &amp; Safety Guarantee</th></tr>
-  <tr><td><strong>0</strong></td><td><code>quality_gate.py</code> / <code>preprocess.py</code></td><td>OpenCV</td><td>Blur (Laplacian var), contrast, ink ratio, resolution, skew. Severe failures short-circuit to <code>REJECT_RESCAN</code>; auto-deskew levels <code>11.5&deg; &rarr; 0.00&deg;</code>.</td></tr>
-  <tr><td><strong>1</strong></td><td><code>prompts.py</code> / <code>backends.py</code></td><td><strong>Patram 1.5</strong></td><td>Primary OCR 3.0 structured JSON extraction with explicit native <code>abstained_fields</code> (<strong>100% parse success</strong> vs 93.8% naive).</td></tr>
-  <tr><td><strong>2</strong></td><td><code>backends.py</code></td><td><strong>Patram 1.5</strong></td><td>Independent conservative audit pass (<strong>dual-prompt agreement</strong>) + full-page OCR 3.0 Markdown grounding check.</td></tr>
-  <tr><td><strong>3</strong></td><td><code>validators.py</code></td><td>Python Rules</td><td>Official Indian <strong>GSTIN regex + mod-36 check digit</strong>, <code>sum(items)=subtotal</code>, <code>subtotal+tax=total</code>, <code>CGST==SGST XOR IGST</code>, date &amp; doc-type checks.</td></tr>
-  <tr><td><strong>4</strong></td><td><code>pipeline.py</code></td><td>Policy Engine</td><td>Weighted Trust Score <code>[0,1]</code> + hard safety vetoes (incl. v2 skew-risk veto on unchecksummed text when <code>|skew| &gt; 8&deg;</code>) &rarr; <code>AUTO_ACCEPT</code> / <code>ABSTAIN_REVIEW</code> / <code>REJECT_RESCAN</code>.</td></tr>
-</table>
-
-<h2>3. Evaluation Setup, Public Benchmarks &amp; Reproducibility</h2>
-<ul>
-  <li><strong>Why a custom synthetic GST-32 benchmark (not SROIE/CORD alone)?</strong> Existing public receipt datasets (SROIE, CORD, DocVQA) do <em>not</em> include Indian 15-char GSTIN mod-36 checksums, CGST/SGST vs. IGST mutual-exclusivity rules, controlled geometric degradations, or mismatched B2B document types (Purchase Order / Delivery Challan). Our generator (<code>python3 data/generate_dataset.py --seed 42</code>) fills that gap with <strong>32 deterministic synthetic documents (320 fields, zero real PII)</strong>: 12 <code>clean</code>, 4 <code>clean_tricky</code>, and 8 failure modes (<code>heavy_blur</code>, <code>low_contrast</code>, <code>occluded_total</code>, <code>skewed_scan</code>, <code>blank_page</code>, <code>invalid_gstin</code>, <code>math_mismatch</code>, <code>wrong_doc_type</code>).</li>
-  <li><strong>Real GPU Traces + Instant CPU Replay:</strong> Live inference was recorded on <strong>Kaggle 2&times;T4 GPU</strong> (<code>hf:bharatgenai/Patram1.5-7B</code>, <code>transformers==4.57.6</code>, <code>float16</code>) into <code>results/patram_traces.jsonl</code> (32/32 unique docs, 159 KB). Any judge reproduces every metric and plot on CPU in <strong>&lt;1 second</strong>: <code>python3 scripts/eval.py --backend replay --cache results/patram_traces.jsonl</code></li>
-  <li><strong>Public Real-World Cross-Check (<code>SROIE-25</code>, CC-BY-4.0):</strong> We also benchmarked <code>jsdnrs/ICDAR2019-SROIE</code> test receipts (real scanned smartphone receipts, ungated CC-BY-4.0): <strong>24/25 (96.0%)</strong> exact total accuracy, <strong>0/25 (0.0%) silent wrong totals</strong> (the lone miss <code>idx=17</code> returned <code>total=null</code>, caught by abstention), and <code>9/25</code> triggered Stage 0 repair with zero regressions. Combined: <strong>105 real <code>Patram1.5-7B</code> evaluated documents!</strong></li>
-</ul>
-
-<h2>4. Verified Real <code>bharatgenai/Patram1.5-7B</code> Results (n=32 docs, 320 fields)</h2>
-<table>
-  <tr><th>System / Ablation</th><th>Cov</th><th>SelAcc</th><th>Silent Err (&darr;)</th><th>BadFAR (&darr;)</th><th>Clean Accpt</th><th>AbsF1 (&uarr;)</th><th>AURC (&darr;)</th><th>ECE (&darr;)</th><th>Brier (&darr;)</th><th>Latency</th></tr>
-  <tr><td>A: Naive Patram (single-pass)</td><td>100.0%</td><td>90.0%</td><td>10.0% (32)</td><td>100.0%</td><td>100.0%</td><td>0.0%</td><td>0.182</td><td>0.100</td><td>0.100</td><td>20.6 s</td></tr>
-  <tr><td>B: Native Abstention only</td><td>87.5%</td><td>97.9%</td><td>1.9% (6)</td><td>57.1%</td><td>100.0%</td><td>64.7%</td><td>0.035</td><td>0.113</td><td>0.070</td><td>24.2 s</td></tr>
-  <tr><td>C: Rules + Quality (no dual-prompt)</td><td>76.2%</td><td>99.2%</td><td>0.6% (2)</td><td>0.0%</td><td>87.5%</td><td>76.2%</td><td>0.022</td><td>0.069</td><td>0.073</td><td>20.2 s</td></tr>
-  <tr><td>D: PatramGuard v1 (full, no skew veto)</td><td>75.9%</td><td>99.6%</td><td>0.3% (1)</td><td>0.0%</td><td>87.5%</td><td>77.2%</td><td>0.022</td><td>0.063</td><td>0.070</td><td>31.2 s</td></tr>
-  <tr class="hl"><td>E: PatramGuard v2 (+ skew-risk veto)</td><td>75.0%</td><td>100.0%</td><td>0.0% (0)</td><td>0.0%</td><td>87.5%</td><td>76.9%</td><td>0.022</td><td>0.067</td><td>0.070</td><td>31.2 s</td></tr>
-</table>
-<p class="small"><strong>Statistical significance:</strong> Paired bootstrap (2,000 resamples) confirms <strong>10.01 pp Silent Error Rate reduction</strong> (95% CI: <code>[6.88, 13.44]</code> pp, E vs A). <strong>Zero false abstentions on accurate clean reads:</strong> the 2/16 clean docs routed to <code>ABSTAIN_REVIEW</code> (<code>doc_005_clean</code>, <code>doc_013_clean_tricky</code>) were <em>genuine</em> Patram 1.5 GSTIN errors caught by Stage 3.</p>
-
-<div class="grid2">
-  <div><img src="../results/benchmark_plot.png" alt="Benchmark plot" /><div class="caption">Figure 1. Silent Error Rate, Bad-Doc False Accept Rate, and Risk-Coverage Curve.</div></div>
-  <div><img src="../results/calibration_plot.png" alt="Calibration plot" /><div class="caption">Figure 2. 10-bin Reliability Diagram (field-level trust calibration).</div></div>
+<div class="pipe">
+  <div class="stage">
+    <div class="st-k">Stage 0 &middot; OpenCV</div>
+    <div class="st-t">Quality &amp; Repair</div>
+    <div class="st-d">Checks blur, contrast, ink &amp; skew. Runs CLAHE &amp; auto-deskew; short-circuits unreadable scans.</div>
+  </div>
+  <div class="stage patram">
+    <div class="st-k">Stage 1 &middot; Patram 1.5</div>
+    <div class="st-t">OCR 3.0 JSON</div>
+    <div class="st-d">Structured extraction with native <code>abstained_fields</code>. 100% parse success vs 93.8% naive.</div>
+  </div>
+  <div class="stage patram">
+    <div class="st-k">Stage 2 &middot; Patram 1.5</div>
+    <div class="st-t">Audit + Ground</div>
+    <div class="st-d">Second audit prompt + OCR Markdown grounding. Adaptive skip cuts 16.3% latency.</div>
+  </div>
+  <div class="stage">
+    <div class="st-k">Stage 3 &middot; Python</div>
+    <div class="st-t">GST Invariants</div>
+    <div class="st-d">Mod-36 GSTIN check digit, <code>CGST=SGST XOR IGST</code>, line-item &amp; total math checks.</div>
+  </div>
+  <div class="stage">
+    <div class="st-k">Stage 4 &middot; Policy</div>
+    <div class="st-t">Trust Verdict</div>
+    <div class="st-d">Weighted trust score + hard safety vetoes &rarr; <code>ACCEPT</code> / <code>REVIEW</code> / <code>REJECT</code>.</div>
+  </div>
 </div>
 
+<h2><span class="sec-num">02</span> Evaluation Setup &amp; Benchmark Rationale</h2>
+<div class="cols-2">
+  <p><strong>Why build GST-32 &amp; Hard-48 alongside SROIE?</strong> Public receipt datasets (SROIE, CORD, DocVQA) lack Indian 15-char GSTIN mod-36 checksums, CGST/SGST vs. IGST exclusivity rules, and mismatched B2B document types (PO / Challan). Our deterministic generators (zero real PII) fill that exact gap with <strong>80 invoices across 4 distinct layouts</strong> and controlled degradations.</p>
+  <p><strong>Real Inference, Zero Simulated Scores:</strong> Every number below comes from <strong>live <code>bharatgenai/Patram1.5-7B</code> runs on Kaggle 2&times; Tesla T4 GPUs</strong> (<code>transformers==4.57.6</code>, <code>float16</code>). Traces are committed to the repo so any judge reproduces every metric and plot on CPU in <strong>under 1 second</strong>.</p>
+</div>
+
+<h2><span class="sec-num">03</span> Verified Real <code>Patram 1.5-7B</code> Ablation (GST-32, 320 Fields)</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Configuration</th>
+      <th>Coverage</th>
+      <th>Sel. Acc</th>
+      <th>Silent Err (&darr;)</th>
+      <th>Bad-Doc FAR (&darr;)</th>
+      <th>Clean Accept</th>
+      <th>Abs. F1 (&uarr;)</th>
+      <th>AURC (&darr;)</th>
+      <th>ECE (&darr;)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A &middot; Naive Patram (single-pass)</td>
+      <td>100.0%</td><td>90.0%</td><td class="bad">10.0% (32)</td><td class="bad">100.0%</td><td>100.0%</td><td>0.0%</td><td>0.182</td><td>0.100</td>
+    </tr>
+    <tr>
+      <td>B &middot; Native Abstention only</td>
+      <td>87.5%</td><td>97.9%</td><td>1.9% (6)</td><td class="bad">57.1%</td><td>100.0%</td><td>64.7%</td><td>0.035</td><td>0.113</td>
+    </tr>
+    <tr>
+      <td>C &middot; Rules + Quality (no dual-prompt)</td>
+      <td>76.2%</td><td>99.2%</td><td>0.6% (2)</td><td class="good">0.0%</td><td>87.5%</td><td>76.2%</td><td>0.022</td><td>0.069</td>
+    </tr>
+    <tr>
+      <td>D &middot; PatramGuard v1 (no skew veto)</td>
+      <td>75.9%</td><td>99.6%</td><td>0.3% (1)</td><td class="good">0.0%</td><td>87.5%</td><td>77.2%</td><td>0.022</td><td>0.063</td>
+    </tr>
+    <tr class="win">
+      <td>E &middot; PatramGuard v2 (+ skew-risk veto)</td>
+      <td>75.0%</td><td>100.0%</td><td>0.0% (0)</td><td>0.0%</td><td>87.5%</td><td>76.9%</td><td>0.022</td><td>0.067</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout em">
+  <strong>Statistical significance:</strong> Paired bootstrap (2,000 resamples) confirms a <strong>10.01 pp Silent Error Rate reduction</strong> (95% CI: <code>[6.88, 13.44]</code> pp, E vs A). Note that the 2/16 clean invoices routed to <code>ABSTAIN_REVIEW</code> (<code>doc_005</code>, <code>doc_013</code>) were <strong>genuine Patram 1.5 GSTIN errors</strong> caught by Stage 3 — zero false abstentions occurred on accurate clean reads.
+</div>
+
+<figure style="margin-top:8px;">
+  <img src="../results/benchmark_plot.png" style="max-height:178px;object-fit:contain;" alt="Benchmark plot" />
+  <figcaption>Figure 1. Field-level Silent Error Rate, Bad-Document False Accept Rate, and Risk-Coverage curve across all 5 configurations (real Patram 1.5-7B traces).</figcaption>
+</figure>
+
+<!-- ===================== PAGE 2 ===================== -->
 <div class="page-break"></div>
 
-<div class="banner">
-  <div>
-    <h1>PatramGuard — Failure Analysis, Robustness &amp; Production Path</h1>
-    <div class="sub">Page 2 &middot; Real Patram 1.5 Error Taxonomy, Non-Overfit Sensitivity Sweep &amp; Next Steps</div>
-  </div>
-  <div class="meta"><code>scripts/audit_traces.py</code><br/><code>results/demo_dashboard.html</code></div>
+<div class="running">
+  <span><strong>PatramGuard</strong> &nbsp;&middot;&nbsp; Track 3: Zero Silent Errors</span>
+  <span>Page 2 &nbsp;&middot;&nbsp; Generalization, Failure Analysis &amp; Reproducibility</span>
 </div>
 
-<h2>5. Real <code>Patram1.5-7B</code> Failure Modes &amp; 80-Doc Multi-Layout Results (<code>v3</code>)</h2>
-<div class="cols">
-  <div class="box">
-    <strong>Finding 1 — Decoder Collapse &amp; 2.5&times; ROI Test</strong>
-    <p class="small">Across <strong>4 GST-32 invoices</strong>, Patram dropped one repeated <code>C</code> from <code>33AAFCC2345L1ZR &rarr; 33AAFC2345L1ZR</code>. Even at <strong>2.5&times; bicubic header ROI zoom</strong>, Patram still emitted the 14-char string (<strong>0/4</strong> recovered)—proving it is a <em>tokenizer/decoder</em> limit, not a vision-resolution limit. Stage 3 caught <strong>11/11 OCR GSTIN errors</strong> &amp; <strong>6/6 tampered GSTINs</strong> across all 80 docs (<strong>100%</strong>).</p>
-  </div>
-  <div class="box">
-    <strong>Finding 2 — Closed-Loop CLAHE vs. Frame-Clipped Skew</strong>
-    <p class="small"><strong>CLAHE + shadow norm</strong> recovered <strong>2/2 (100%)</strong> previously unreadable faded scans (<code>contrast 8.5 &rarr; 51.4</code>, exact GSTIN + total!). Conversely, <strong>auto-deskew</strong> leveled <code>11.5&deg; &rarr; 0.00&deg;</code> and fixed skewed GSTINs (<code>3/4 &rarr; 4/4</code>), yet couldn't restore <code>Malabar/Kaveri</code> letters clipped off the canvas edge (<strong>0/2</strong>)—proving the <code>v2</code> skew veto is indispensable.</p>
-  </div>
-</div>
-
-<div class="grid2" style="margin-top:4px;">
-  <div><img src="../results_v3/v3_layouts_plot.png" alt="Hard-48 4-layout and recovery plot" style="max-height:112px;" /><div class="caption">Figure 3. Hard-48 GSTIN accuracy across 4 distinct layouts &amp; closed-loop repair rates (real Patram 1.5).</div></div>
+<h2><span class="sec-num">04</span> Multi-Layout Generalization &amp; Real-World Public Benchmark</h2>
+<div class="cols-plot" style="margin-top:4px;">
+  <figure>
+    <img src="../results_v3/v3_layouts_plot.png" style="max-height:192px;object-fit:contain;" alt="Hard-48 4-layout and recovery plot" />
+    <figcaption>Figure 2. Hard-48 GSTIN accuracy across 4 distinct layouts &amp; closed-loop repair recovery rates.</figcaption>
+  </figure>
   <div>
-    <table style="font-size:6.6pt;">
-      <tr><th>Layout (n=46*)</th><th>Raw G</th><th>Rep G</th><th>ROI G</th></tr>
-      <tr><td><code>corporate_boxed</code> (12)</td><td>100%</td><td>100%</td><td>100%</td></tr>
-      <tr><td><code>minimal_saas</code> (12)</td><td>83.3%</td><td><strong>91.7%</strong></td><td>83.3%</td></tr>
-      <tr><td><code>tally_dense</code> (11)</td><td>100%</td><td>100%</td><td>100%</td></tr>
-      <tr class="hl"><td><code>thermal_receipt</code> (11)</td><td>54.5%</td><td>54.5%</td><td><strong>63.6%</strong></td></tr>
+    <table style="margin-top:0;font-size:7.1pt;">
+      <thead><tr><th>Hard-48 Layout (n=46*)</th><th>Raw</th><th>Repaired</th><th>2.5&times; ROI</th></tr></thead>
+      <tbody>
+        <tr><td><code>corporate_boxed</code> (12)</td><td class="good">100.0%</td><td class="good">100.0%</td><td class="good">100.0%</td></tr>
+        <tr><td><code>minimal_saas</code> (12)</td><td>83.3%</td><td class="good">91.7%</td><td>83.3%</td></tr>
+        <tr><td><code>tally_dense</code> (11)</td><td class="good">100.0%</td><td class="good">100.0%</td><td class="good">100.0%</td></tr>
+        <tr><td><code>thermal_receipt</code> (11)</td><td class="bad">54.5%</td><td>54.5%</td><td class="good">63.6%</td></tr>
+      </tbody>
     </table>
-    <p class="small" style="font-size:6.5pt;">*Excludes 2 <code>blank_page</code> docs. Narrow thermal receipts show the steepest GSTIN drop (54.5%).</p>
+    <div style="font-size:6.6pt;color:#64748b;margin-bottom:8px;">*Excludes 2 <code>blank_page</code> docs. Stage 3 caught <strong>7/7 OCR</strong> &amp; <strong>4/4 tampered</strong> GSTINs.</div>
+    <div class="callout em" style="margin:0;">
+      <strong>Real-World <code>ICDAR2019-SROIE</code> (CC-BY-4.0, n=25):</strong><br/>
+      <strong>24/25 (96.0%)</strong> exact totals &middot; <strong>0/25 (0.0%) silent wrong totals</strong> (lone miss returned <code>null</code>) &middot; 9/25 repaired safely with zero regressions.
+    </div>
   </div>
 </div>
 
-<p style="margin-top:3px;"><strong>Finding 3 — Prompt Reliability:</strong> Naive prompt failed JSON parse on <strong>2/32</strong> docs (<code>93.8%</code>); our OCR 3.0 primary, audit, and Markdown prompts hit <strong>32/32 (100.0%)</strong>.</p>
+<h2><span class="sec-num">05</span> Real <code>Patram 1.5-7B</code> Failure Modes Discovered</h2>
+<div class="cols-3" style="margin-top:4px;">
+  <div class="fcard rd">
+    <div class="ft">1. Repeated-Char Decoder Drop</div>
+    <p>Across <strong>4 GST-32 invoices</strong>, Patram dropped a repeated <code>C</code> in <code>33AAFCC2345L1ZR &rarr; 33AAFC2345L1ZR</code>. Even at <strong>2.5&times; header ROI zoom</strong>, it recovered <strong>0/4</strong> — proving a <em>tokenizer/decoder</em> limit, not vision resolution. Stage 3 caught <strong>17/17</strong> corrupted &amp; tampered GSTINs across all 80 docs.</p>
+  </div>
+  <div class="fcard em">
+    <div class="ft">2. Closed-Loop CLAHE Recovery</div>
+    <p>Faded low-contrast scans (<code>contrast 8.5</code>) were originally short-circuited as unreadable. After <strong>CLAHE + shadow normalization</strong>, contrast rose to <strong>51.4</strong> and Patram 1.5 recovered <strong>2/2 (100%)</strong> exact GSTINs and invoice totals (<code>&#8377;55,365.60</code> &amp; <code>&#8377;27,966.00</code>).</p>
+  </div>
+  <div class="fcard am">
+    <div class="ft">3. Skew Clipping &amp; Prompt Health</div>
+    <p>On <code>11.5&deg;</code> rotated scans, leading letters (<code>Kaveri/Malabar</code>) were physically clipped off-frame; deskew (<code>&rarr; 0.00&deg;</code>) fixed GSTINs (<code>3/4 &rarr; 4/4</code>) but not missing pixels (<code>0/2</code>), proving the <code>v2</code> skew veto is indispensable. OCR 3.0 prompts lifted JSON parse OK from <strong>93.8% &rarr; 100%</strong>.</p>
+  </div>
+</div>
 
-<h2>6. Robustness Checks: Non-Overfitting &amp; Adaptive Latency Routing</h2>
-<div class="cols">
+<h2><span class="sec-num">06</span> Robustness Checks &amp; Document Routing</h2>
+<div class="cols-2">
   <div>
-    <p><strong>Skew-Veto Sensitivity Sweep</strong> (<code>scripts/audit_traces.py</code>):</p>
-    <table>
-      <tr><th><code>skew_veto_deg</code></th><th>Coverage</th><th>Silent Errors</th></tr>
-      <tr><td>4.0&deg;</td><td>75.0%</td><td>0 / 320 (0.00%)</td></tr>
-      <tr><td>6.0&deg;</td><td>75.0%</td><td>0 / 320 (0.00%)</td></tr>
-      <tr class="hl"><td>8.0&deg; (default)</td><td>75.0%</td><td>0 / 320 (0.00%)</td></tr>
-      <tr><td>10.0&deg;</td><td>75.0%</td><td>0 / 320 (0.00%)</td></tr>
-      <tr><td>12.0&deg; / OFF</td><td>75.9%</td><td>1 / 320 (0.31%)</td></tr>
+    <p style="font-size:7.6pt;margin-bottom:3px;"><strong>Skew-Veto Sensitivity Sweep</strong> (confirms non-overfitting):</p>
+    <table style="font-size:7.2pt;margin-top:2px;">
+      <thead><tr><th><code>skew_veto_deg</code></th><th>Coverage</th><th>Silent Errors</th></tr></thead>
+      <tbody>
+        <tr><td>4.0&deg; / 6.0&deg; / <strong>8.0&deg;</strong> / 10.0&deg;</td><td>75.0%</td><td class="good">0 / 320 (0.00%)</td></tr>
+        <tr><td>12.0&deg; / OFF</td><td>75.9%</td><td class="bad">1 / 320 (0.31%)</td></tr>
+      </tbody>
     </table>
-    <p class="small">Performance is <strong>flat across 4&deg;–10&deg;</strong>, confirming the v2 rule is not brittlely tuned to a single document.</p>
+    <p style="font-size:7.1pt;color:#64748b;">Flat across 4&deg;&ndash;10&deg; — robust, not brittlely tuned to one document.</p>
   </div>
   <div>
-    <p><strong>Adaptive Stage 2 Routing</strong> (real trace latencies):</p>
-    <table>
-      <tr><th>Strategy</th><th>Mean Latency</th><th>Silent Errors</th></tr>
-      <tr><td>Full 3-pass (all docs)</td><td>31,165 ms</td><td>0 / 320 (0.00%)</td></tr>
-      <tr class="hl"><td>Adaptive (skip when clean)</td><td><strong>26,095 ms (-16.3%)</strong></td><td><strong>0 / 320 (0.00%)</strong></td></tr>
+    <p style="font-size:7.6pt;margin-bottom:3px;"><strong>Adaptive Stage 2 Routing</strong> (real trace latencies):</p>
+    <table style="font-size:7.2pt;margin-top:2px;">
+      <thead><tr><th>Strategy</th><th>Mean Latency</th><th>Silent Errors</th></tr></thead>
+      <tbody>
+        <tr><td>Full 3-pass (all 32 docs)</td><td>31,165 ms</td><td class="good">0 / 320 (0.00%)</td></tr>
+        <tr class="win"><td>Adaptive (skip 12 clean docs)</td><td>26,095 ms (&minus;16.3%)</td><td>0 / 320 (0.00%)</td></tr>
+      </tbody>
     </table>
-    <p class="small">Skipping the verify pass on <strong>12/32</strong> docs where Stage 0 &amp; Stage 3 pass cleanly and <code>total &lt; &#8377;50,000</code> saves <strong>16.3% latency</strong> with zero accuracy loss.</p>
+    <p style="font-size:7.1pt;color:#64748b;">Skips Stage 2 when Stage 0 &amp; Stage 3 pass cleanly and <code>total &lt; &#8377;50,000</code>.</p>
   </div>
 </div>
 
-<h2>7. Document-Level Routing Matrix (All 10 Scenarios)</h2>
-<table>
-  <tr><th>Scenario (n)</th><th>AUTO_ACCEPT</th><th>ABSTAIN_REVIEW</th><th>REJECT_RESCAN</th><th>Primary Mechanism</th></tr>
-  <tr><td><code>clean</code> (12) + <code>clean_tricky</code> (4)</td><td><strong>14 / 16</strong></td><td>2 / 16*</td><td>0</td><td>*Genuine Patram 14-char GSTIN drop caught by Stage 3</td></tr>
-  <tr><td><code>heavy_blur</code> (2), <code>low_contrast</code> (2), <code>blank_page</code> (2)</td><td>0</td><td>0</td><td><strong>6 / 6</strong></td><td>Stage 0 OpenCV quality gate short-circuit (no VLM hallucination)</td></tr>
-  <tr><td><code>wrong_doc_type</code> (2)</td><td>0</td><td>0</td><td><strong>2 / 2</strong></td><td>Stage 3 expected-document-type mismatch (PO / Challan)</td></tr>
-  <tr><td><code>occluded_total</code> (2), <code>invalid_gstin</code> (2), <code>math_mismatch</code> (2), <code>skewed_scan</code> (2)</td><td>0</td><td><strong>8 / 8</strong></td><td>0</td><td>Native abstention, mod-36 GSTIN, math conservation &amp; skew veto</td></tr>
-</table>
-
-<h2>8. Honest Limitations</h2>
-<div class="warn">
-  <ul>
-    <li><strong>Latency overhead:</strong> Full multi-pass verification adds ~10.9 s over single-pass on Kaggle 2&times;T4 FP16 (mitigated by Stage 0 short-circuits and adaptive routing; production vLLM batching reduces this further).</li>
-    <li><strong>Correlated VLM errors on clean free text:</strong> If a clean, unskewed scan produces the exact same typo across all prompts in a field with no checksum (e.g., vendor name), dual-prompt agreement alone cannot catch it without a vendor master list.</li>
-    <li><strong>Dataset scope:</strong> Synthetic English &amp; mixed-English headers match Patram 1.5's model card; pure regional-script invoices, handwritten bills, and multi-page PDFs require separate evaluation.</li>
-    <li><strong>Over-abstention on mixed docs:</strong> Because any failing field routes the <em>document</em> to HITL, clean fields on invalid invoices also wait for human review (safe by design for GST compliance).</li>
-  </ul>
+<h2><span class="sec-num">07</span> Honest Limitations &amp; Next Steps</h2>
+<div class="cols-2">
+  <div class="callout" style="margin:2px 0;">
+    <strong>Current Limitations</strong>
+    <ul class="clean">
+      <li>Multi-pass verification adds ~10.9 s over single-pass on 2&times;T4 FP16 (vLLM batching &amp; adaptive routing reduce this further).</li>
+      <li>Correlated VLM errors on clean, unchecksummed free text (e.g., vendor name) need a master-list lookup to catch.</li>
+      <li>GST-32/Hard-48 cover English &amp; mixed-English headers; pure Indic-script and multi-page PDFs need dedicated evaluation.</li>
+    </ul>
+  </div>
+  <div class="callout em" style="margin:2px 0;">
+    <strong>Next Steps for Production</strong>
+    <ul class="clean">
+      <li>Add <strong>margin-padded rotation</strong> &amp; mobile capture-frame guides so skewed vendor names stay inside frame.</li>
+      <li>Pair our GSTIN mod-36 check with a lightweight <strong>vendor master-list fuzzy matcher</strong> for unchecksummed fields.</li>
+      <li>Expand public validation with <strong>CORD-v2 (CC-BY-4.0)</strong> &amp; deploy our Streamlit <code>app.py</code> review queue.</li>
+    </ul>
+  </div>
 </div>
 
-<h2>9. Next Steps &amp; Deployment Readiness</h2>
-<ul>
-  <li><strong>Deskewed Live Re-Run:</strong> Re-run Patram 1.5 on auto-deskewed <code>doc_023</code>/<code>doc_024</code> to measure recovered clean auto-acceptance after leveling <code>11.5&deg; &rarr; 0.00&deg;</code>.</li>
-  <li><strong>Public Benchmark Extension:</strong> Add a license-checked SROIE/CORD subset for receipt-level cross-validation alongside Indian GST-32.</li>
-  <li><strong>Interactive Review Queue:</strong> Ship our standalone <code>results/demo_dashboard.html</code> workflow as a lightweight HITL microservice displaying bounding-box crops, exact reason codes, and one-click GSTIN correction.</li>
-</ul>
-
-<h2>10. One-Command Reproducibility Checklist</h2>
-<div class="box small">
-  <code>python3 data/generate_dataset.py --seed 42</code> &nbsp;&bull;&nbsp; Regenerate 32 synthetic GST docs (zero PII)<br/>
-  <code>python3 scripts/eval.py --backend replay --cache results/patram_traces.jsonl</code> &nbsp;&bull;&nbsp; GST-32 5-system table + plots (&lt;1 s)<br/>
-  <code>python3 scripts/eval_v3.py</code> &nbsp;&bull;&nbsp; Hard-48 4-layout generalization &amp; closed-loop repair results<br/>
-  <code>python3 scripts/audit_traces.py</code> &nbsp;&bull;&nbsp; Parse-health, sensitivity sweep &amp; adaptive routing<br/>
-  <code>python3 -m unittest discover -s tests -v</code> &nbsp;&bull;&nbsp; 14 unit, deskew, CLAHE &amp; real-trace regression tests (all passing)<br/>
-  <code>python3 scripts/predict.py --image &lt;doc.png&gt; --backend hf --deskew</code> &nbsp;&bull;&nbsp; Evaluate any unseen judge document
+<h2><span class="sec-num">08</span> One-Command Reproducibility &amp; Deliverables</h2>
+<div class="repro">
+  python3 scripts/eval.py --backend replay --cache results/patram_traces.jsonl &nbsp;&nbsp;<span class="c"># GST-32 5-system table + plots (&lt;1s CPU)</span><br/>
+  python3 scripts/eval_v3.py &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># Hard-48 4-layout &amp; closed-loop repair summary</span><br/>
+  python3 scripts/audit_traces.py &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># Parse health, sweep &amp; adaptive routing</span><br/>
+  python3 -m unittest discover -s tests -v &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># 14 unit, repair &amp; real-trace regression tests</span><br/>
+  python3 scripts/predict.py --image &lt;doc.png&gt; --backend hf --deskew &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># Test any unseen judge document live</span>
 </div>
+<p style="font-size:7pt;color:#64748b;margin-top:6px;text-align:center;">
+  Interactive 3-tab audit UI: <code>results/demo_dashboard.html</code> &nbsp;&bull;&nbsp; Live review app: <code>streamlit run app.py</code> &nbsp;&bull;&nbsp; Public repo: <strong>github.com/pranaysb/patram-guard</strong>
+</p>
 
 </body>
 </html>
