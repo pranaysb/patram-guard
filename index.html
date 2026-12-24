@@ -5,69 +5,117 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>PatramGuard — 80-Doc Real Patram 1.5 Audit Dashboard</title>
 <style>
-  :root { --bg:#0b1020; --panel:#121a30; --panel2:#17213c; --text:#eef2ff; --muted:#9aa7c7; --border:#253358; --green:#10b981; --amber:#f59e0b; --red:#ef4444; --blue:#38bdf8; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
-  header { padding:18px 26px; border-bottom:1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; background:linear-gradient(90deg,#0f172a,#162447); }
-  header h1 { margin:0; font-size:20px; }
-  header .sub { color:var(--muted); font-size:12.5px; margin-top:4px; }
-  .container { max-width:1400px; margin:0 auto; padding:18px 24px 48px; }
-  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:12px; margin-bottom:16px; }
-  .kpi { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:13px 15px; }
-  .kpi .label { font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
-  .kpi .val { font-size:24px; font-weight:700; margin:4px 0 2px; }
-  .kpi .delta { font-size:11.5px; color:var(--green); }
-  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; border-bottom:1px solid var(--border); padding-bottom:10px; }
-  .tab-btn { background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 15px; font-size:13px; font-weight:600; cursor:pointer; }
-  .tab-btn.active { background:#2563eb; border-color:#3b82f6; }
-  .tab-pane { display:none; }
-  .tab-pane.active { display:block; }
-  .plots { display:grid; grid-template-columns:2fr 1fr; gap:14px; margin-bottom:18px; }
-  .plots img { width:100%; border-radius:10px; border:1px solid var(--border); background:#fff; }
-  .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-  .btn { background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 11px; font-size:12px; cursor:pointer; }
-  .btn.active { background:#2563eb; border-color:#3b82f6; }
-  .workspace { display:grid; grid-template-columns:300px 1fr; gap:16px; align-items:start; }
-  .doc-list { background:var(--panel); border:1px solid var(--border); border-radius:12px; max-height:740px; overflow-y:auto; }
-  .doc-item { padding:9px 12px; border-bottom:1px solid var(--border); cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; }
-  .doc-item:hover { background:var(--panel2); }
-  .doc-item.selected { background:#1d2d52; border-left:3px solid var(--blue); }
-  .badge { font-size:10px; font-weight:700; padding:3px 7px; border-radius:999px; white-space:nowrap; }
-  .AUTO_ACCEPT { background:rgba(16,185,129,0.18); color:#34d399; border:1px solid rgba(16,185,129,0.35); }
-  .ABSTAIN_REVIEW { background:rgba(245,158,11,0.18); color:#fbbf24; border:1px solid rgba(245,158,11,0.35); }
-  .REJECT_RESCAN { background:rgba(239,68,68,0.18); color:#f87171; border:1px solid rgba(239,68,68,0.35); }
-  .detail { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; display:grid; grid-template-columns:320px 1fr; gap:18px; }
-  .detail img { width:100%; border-radius:8px; border:1px solid var(--border); background:#fff; }
-  .diag { font-size:12px; color:var(--muted); background:var(--panel2); padding:10px 12px; border-radius:8px; margin-top:10px; line-height:1.5; }
-  table { width:100%; border-collapse:collapse; font-size:12px; }
-  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
-  th { color:var(--muted); font-weight:600; font-size:11px; text-transform:uppercase; }
-  .err { color:#f87171; font-weight:600; }
-  .ok { color:#34d399; }
-  .reason { font-size:11px; color:var(--muted); }
-  .repair-grid { display:grid; grid-template-columns:1fr; gap:16px; }
-  .repair-card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; }
-  .repair-pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:10px; }
-  .repair-pair figure { margin:0; }
-  .repair-pair img { width:100%; max-height:420px; object-fit:contain; border-radius:8px; border:1px solid var(--border); background:#fff; }
-  .repair-pair figcaption { font-size:11.5px; color:var(--muted); text-align:center; margin-top:4px; }
-  @media (max-width:1020px) { .plots,.workspace,.detail,.repair-pair { grid-template-columns:1fr; } }
+  :root {
+    --bg: #ffffff;
+    --panel: #ffffff;
+    --panel2: #f7f7f7;
+    --text: #111111;
+    --muted: #666666;
+    --border: #e0e0e0;
+    --ink: #000000;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    padding: 24px 32px;
+    border-bottom: 1.5px solid #111111;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    background: #ffffff;
+  }
+  header h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.025em; color: #000000; }
+  header .sub { color: var(--muted); font-size: 13px; margin-top: 5px; }
+  header code { background: #f3f3f3; color: #111111; padding: 1px 5px; border-radius: 3px; font-size: 12px; }
+  .container { max-width: 1360px; margin: 0 auto; padding: 28px 32px 64px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border-top: 1px solid #111111; border-bottom: 1px solid #e0e0e0; margin-bottom: 28px; }
+  .kpi { background: #ffffff; padding: 18px 20px; border-right: 1px solid #e0e0e0; }
+  .kpi:last-child { border-right: none; }
+  .kpi .label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #666666; }
+  .kpi .val { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; margin: 6px 0 3px; color: #000000 !important; }
+  .kpi .delta { font-size: 12px; color: #555555; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 24px; border-bottom: 1px solid #e0e0e0; }
+  .tab-btn {
+    background: transparent; color: #666666; border: none; border-bottom: 2px solid transparent;
+    padding: 10px 2px 12px; font-size: 13px; font-weight: 600; cursor: pointer; letter-spacing: -0.01em;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: #111111; }
+  .tab-btn.active { color: #000000; border-bottom-color: #000000; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+  .plots { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 24px; }
+  .plots img, .repair-pair img, .detail img, #tab-hard48 > div > img {
+    filter: grayscale(100%) contrast(1.03);
+    border: 1px solid #d4d4d4;
+    border-radius: 2px;
+    background: #ffffff;
+  }
+  .plots img { width: 100%; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .btn {
+    background: #ffffff; color: #333333; border: 1px solid #cccccc; border-radius: 2px;
+    padding: 6px 12px; font-size: 12px; font-weight: 500; cursor: pointer;
+  }
+  .btn:hover { border-color: #111111; color: #000000; }
+  .btn.active { background: #000000; color: #ffffff; border-color: #000000; }
+  .workspace { display: grid; grid-template-columns: 310px 1fr; gap: 20px; align-items: start; }
+  .doc-list { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 2px; max-height: 740px; overflow-y: auto; }
+  .doc-item {
+    padding: 11px 14px; border-bottom: 1px solid #eeeeee; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px;
+  }
+  .doc-item:hover { background: #f7f7f7; }
+  .doc-item.selected { background: #f2f2f2; border-left: 3px solid #000000; }
+  .badge {
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; padding: 3px 8px;
+    border-radius: 2px; white-space: nowrap; text-transform: uppercase;
+  }
+  .AUTO_ACCEPT { background: #000000; color: #ffffff; border: 1px solid #000000; }
+  .ABSTAIN_REVIEW { background: #ffffff; color: #000000; border: 1px solid #000000; }
+  .REJECT_RESCAN { background: #f3f3f3; color: #333333; border: 1px dashed #666666; }
+  .detail { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 2px; padding: 20px; display: grid; grid-template-columns: 310px 1fr; gap: 24px; }
+  .detail img { width: 100%; }
+  .diag { font-size: 12px; color: #444444; background: #f7f7f7; border: 1px solid #e5e5e5; padding: 12px 14px; margin-top: 12px; line-height: 1.55; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+  th { color: #000000; font-weight: 700; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1.5px solid #111111; background: #fafafa; }
+  td code { background: #f4f4f4; color: #111111; padding: 1px 4px; border-radius: 2px; font-size: 11px; }
+  .err { color: #000000; font-weight: 700; text-decoration: underline; text-decoration-style: dotted; }
+  .ok { color: #444444; }
+  .reason { font-size: 11px; color: #666666; }
+  .repair-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .repair-card { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 2px; padding: 22px; }
+  .repair-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px; }
+  .repair-pair figure { margin: 0; }
+  .repair-pair img { width: 100%; max-height: 440px; object-fit: contain; }
+  .repair-pair figcaption { font-size: 11.5px; color: #666666; text-align: center; margin-top: 6px; }
+  #tab-hard48 > div[style*="border-radius:12px"] { background: #ffffff !important; border: 1px solid #e0e0e0 !important; border-radius: 2px !important; }
+  @media (max-width: 1020px) { .plots, .workspace, .detail, .repair-pair { grid-template-columns: 1fr; } .kpi { border-right: none; border-bottom: 1px solid #e0e0e0; } }
 </style>
 </head>
 <body>
 <header>
   <div>
-    <h1>PatramGuard — 80-Doc Real <code>Patram1.5-7B</code> Audit Dashboard</h1>
+    <h1>PatramGuard — Evaluation &amp; Audit Dashboard</h1>
     <div class="sub">GST-32 (0.0% SER) &middot; Closed-Loop Auto-Repair (CLAHE 2/2) &middot; Hard-48 Across 4 Layouts &middot; Track 3</div>
   </div>
-  <div style="display:flex;gap:8px;align-items:center;"><span class="badge AUTO_ACCEPT">100% REPRODUCIBLE</span><a href="https://github.com/pranaysb/patram-guard" target="_blank" style="text-decoration:none;" class="badge ABSTAIN_REVIEW">GitHub Repo &rarr;</a></div>
+  <div style="display:flex;gap:8px;align-items:center;"><span class="badge AUTO_ACCEPT">Reproducible Replay</span><a href="https://github.com/pranaysb/patram-guard" target="_blank" style="text-decoration:none;" class="badge ABSTAIN_REVIEW">Source Repository</a></div>
 </header>
 <div class="container">
   <div class="kpis">
-    <div class="kpi"><div class="label">Silent Error Rate (GST-32)</div><div class="val" style="color:var(--green)">0.0%</div><div class="delta">&darr; from 10.0% naive (0 / 320 fields)</div></div>
+    <div class="kpi"><div class="label">Silent Error Rate (GST-32)</div><div class="val" >0.0%</div><div class="delta">&darr; from 10.0% naive (0 / 320 fields)</div></div>
     <div class="kpi"><div class="label">Selective Accuracy</div><div class="val">100.0%</div><div class="delta">on 75.0% auto-accepted fields</div></div>
-    <div class="kpi"><div class="label">GSTIN Errors Caught (80 docs)</div><div class="val" style="color:var(--green)">17 / 17</div><div class="delta">11/11 OCR + 6/6 tampered (100%)</div></div>
-    <div class="kpi"><div class="label">CLAHE Closed-Loop Recovery</div><div class="val" style="color:var(--green)">2 / 2</div><div class="delta">Contrast 8.5 &rarr; 51.4 (100%)</div></div>
+    <div class="kpi"><div class="label">GSTIN Errors Caught (80 docs)</div><div class="val" >17 / 17</div><div class="delta">11/11 OCR + 6/6 tampered (100%)</div></div>
+    <div class="kpi"><div class="label">CLAHE Closed-Loop Recovery</div><div class="val" >2 / 2</div><div class="delta">Contrast 8.5 &rarr; 51.4 (100%)</div></div>
     <div class="kpi"><div class="label">Bootstrap 95% CI (SER &darr;)</div><div class="val">10.0 pp</div><div class="delta">[6.88, 13.44] pp (2,000 resamples)</div></div>
   </div>
 
@@ -100,7 +148,7 @@
   </div>
 
   <div id="tab-hard48" class="tab-pane">
-    <div style="margin-bottom:14px;"><img src="results_v3/v3_layouts_plot.png" style="width:100%;max-height:360px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--border);" alt="Hard-48 plot" /></div>
+    <div style="margin-bottom:14px;"><img src="results_v3/v3_layouts_plot.png" style="width:100%;max-height:380px;object-fit:contain;" alt="Hard-48 plot" /></div>
     <div class="toolbar">
       <button class="btn active" onclick="setV3Filter('ALL', this)">All (48)</button>
       <button class="btn" onclick="setV3Filter('corporate_boxed', this)">corporate_boxed</button>
@@ -135,7 +183,7 @@ function showTab(name, btn) {
 }
 
 function esc(v) {
-  if (v === null || v === undefined) return '<span style="color:#64748b">null</span>';
+  if (v === null || v === undefined) return '<span style="color:#888888">null</span>';
   return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 
